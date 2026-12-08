@@ -608,7 +608,6 @@
           "live links below:\n" +
           "  " + LINK("https://krishna-house-of-fine-jewellery.vercel.app", "krishna house") + "  — heritage fine jewellery\n" +
           "  " + LINK("https://raya-by-the-house-of-namya-demo.vercel.app", "raya") + "  — luxury embroidered towels\n" +
-          "  " + LINK("https://salt-pepper-fusion.vercel.app", "salt & pepper") + "  — premium catering\n" +
           "  " + LINK("https://jobly-pearl.vercel.app", "jobly") + "  — ATS resumes & job matching\n" +
           "  " + LINK("https://qr-table-ordering-system.vercel.app", "café spice") + "  — QR table ordering\n" +
           "  " + LINK("https://bazaar-premier.vercel.app", "bazaar premier") + "  — dubai classifieds marketplace\n" +

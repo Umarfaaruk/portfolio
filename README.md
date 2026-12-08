@@ -25,7 +25,7 @@ Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk** — AI/ML 
 | Strategic Arc Consultants — analytics dashboard | Freelance / consulting | Delivered — replaced manual reporting with a live Next.js + TypeScript interface |
 | [Krishna House of Fine Jewellery](https://krishna-house-of-fine-jewellery.vercel.app) | Freelance / luxury retail | Live client site |
 | [Jobly](https://jobly-pearl.vercel.app) — ATS resumes & job matching | Freelance / AI product | Live |
-| [Raya](https://raya-by-the-house-of-namya-demo.vercel.app), [Salt & Pepper Fusion](https://salt-pepper-fusion.vercel.app) | Freelance / D2C & hospitality | Live |
+| [Raya](https://raya-by-the-house-of-namya-demo.vercel.app), Salt & Pepper Fusion | Freelance / D2C & hospitality | Live |
 | [Café Spice](https://qr-table-ordering-system.vercel.app) — QR table ordering SaaS | Freelance / restaurant tech | Live — schema, backend and ordering flow built from scratch |
 | [Bazaar Premier](https://bazaar-premier.vercel.app), [Founder & Growth](https://founder-growth-website.vercel.app), [Aerowash](https://aerowash-lac.vercel.app), [Aura Villa](https://villa-demo-lemon.vercel.app) | Freelance / web | Live client & concept sites (Aerowash migrated off legacy WordPress) |
 | Fire & Smoke Detection (YOLOv11) | Computer Vision | 93.5% mAP @ 60 FPS — **published research** (AI Health Care book, in press) |
