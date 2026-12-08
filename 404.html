@@ -89,7 +89,11 @@
     <div class="code">404</div>
     <p class="msg">$ locate page ... <span>error: neuron not found</span></p>
     <p class="sub">This route was pruned during training. Let's backpropagate.</p>
-    <a class="btn" href="/portfolio/">← Back to the portfolio</a>
+    <a class="btn" id="home-link" href="/">← Back to the portfolio</a>
+    <script>
+      // the GitHub Pages copy is served from /portfolio/
+      if (/\.github\.io$/.test(location.hostname)) document.getElementById("home-link").href = "/portfolio/";
+    </script>
   </main>
 </body>
 
