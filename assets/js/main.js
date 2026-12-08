@@ -423,23 +423,6 @@
     }, 3200);
   }
 
-  /* ===== Live GitHub stats (fails silently offline) ===== */
-  (function () {
-    var fact = document.getElementById("gh-fact");
-    var text = document.getElementById("gh-fact-text");
-    if (!fact || !text || typeof fetch === "undefined") return;
-    fetch("https://api.github.com/users/Umarfaaruk")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (d && typeof d.public_repos === "number") {
-          text.textContent = d.public_repos + " public repos · " +
-            d.followers + " followers on GitHub";
-          fact.hidden = false;
-        }
-      })
-      .catch(function () { /* offline or rate-limited — fact stays hidden */ });
-  })();
-
   /* ===== Matrix rain Easter egg (Telugu edition) ===== */
   var matrixRaf = null;
   var matrixCanvas = null;
