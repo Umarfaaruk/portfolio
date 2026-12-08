@@ -1,12 +1,12 @@
 # Umar Faaruk: AI/ML Engineer Portfolio
 
-Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk**, AI/ML engineer and freelance web developer from Hyderabad, India. 11 builds, plus deep-learning research accepted for publication.
+Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk**, AI/ML engineer and web developer from Hyderabad, India. 11 builds, plus deep-learning research accepted for publication.
 
 **Live site:** https://mahmmed-umar-faaruk.vercel.app/
 
 ## Highlights
 
-- 🎨 Dark **editorial** design: condensed **Oswald** display type on **Inter** body copy, generous whitespace, freelance-first layout
+- 🎨 Dark **editorial** design: condensed **Oswald** display type on **Inter** body copy, generous whitespace, paid-work-first layout
 - 🌌 Three.js **r160 (ES modules + import maps)** background: particle field that morphs into 7 formations as you scroll (sphere → galaxy → DNA helix → grid → torus knot → cube lattice → vortex), with neural synapse lines and cursor-repulsion physics
 - 🧩 Services section with a scroll-driven progress line + 11 numbered client-work case-study rows
 - ⌨️ Interactive terminal playground (17 commands, incl. a Telugu Matrix rain Easter egg)
@@ -21,13 +21,13 @@ Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk**, AI/ML eng
 
 | Project | Domain | Result |
 |---|---|---|
-| [Edunox](https://study-buddy-ai-nu-seven.vercel.app): AI study platform (now StudyBuddy AI) | Freelance / AI product | Launched: **15,000+ LinkedIn impressions**, engagement from Oracle & Morgan Stanley professionals |
-| Strategic Arc Consultants: analytics dashboard | Freelance / consulting | Delivered: replaced manual reporting with a live Next.js + TypeScript interface |
-| [Krishna House of Fine Jewellery](https://krishna-house-of-fine-jewellery.vercel.app) | Freelance / luxury retail | Live client site |
-| [Jobly](https://jobly-pearl.vercel.app): ATS resumes & job matching | Freelance / AI product | Live |
-| [Raya](https://raya-by-the-house-of-namya-demo.vercel.app), Salt & Pepper Fusion | Freelance / D2C & hospitality | Live |
-| [Café Spice](https://qr-table-ordering-system.vercel.app): QR table ordering demo | Freelance / restaurant tech | Live: schema, backend and ordering flow built from scratch |
-| [Bazaar Premier](https://bazaar-premier.vercel.app), [Founder & Growth](https://founder-growth-website.vercel.app), [Aerowash](https://aerowash-lac.vercel.app), [Aura Villa](https://villa-demo-lemon.vercel.app) | Freelance / web | Live client & concept sites (Aerowash migrated off legacy WordPress) |
+| [Edunox](https://study-buddy-ai-nu-seven.vercel.app): AI study platform (now StudyBuddy AI) | AI product | Launched: **15,000+ LinkedIn impressions**, engagement from Oracle & Morgan Stanley professionals |
+| Strategic Arc Consultants: analytics dashboard | Consulting | Delivered: replaced manual reporting with a live Next.js + TypeScript interface |
+| [Krishna House of Fine Jewellery](https://krishna-house-of-fine-jewellery.vercel.app) | Luxury retail | Live client site |
+| [Jobly](https://jobly-pearl.vercel.app): ATS resumes & job matching | AI product | Live |
+| [Raya](https://raya-by-the-house-of-namya-demo.vercel.app), Salt & Pepper Fusion | D2C & hospitality | Live |
+| [Café Spice](https://qr-table-ordering-system.vercel.app): QR table ordering demo | Restaurant tech | Live: schema, backend and ordering flow built from scratch |
+| [Bazaar Premier](https://bazaar-premier.vercel.app), [Founder & Growth](https://founder-growth-website.vercel.app), [Aerowash](https://aerowash-lac.vercel.app), [Aura Villa](https://villa-demo-lemon.vercel.app) | Web | Live client & concept sites (Aerowash migrated off legacy WordPress) |
 | Fire & Smoke Detection (YOLOv11) | Computer Vision | 93.5% mAP @ 60 FPS, **accepted for publication** (AI Health Care book, in press) |
 | Adaptive AI-SIEM (federated learning + blockchain) | Cybersecurity | 99% accuracy, 0.01 FPR |
 | Craft Connect (AWS + Supabase, offline-sync) | Cloud / Full-stack | Live on AWS ap-south-1 |

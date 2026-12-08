@@ -521,7 +521,7 @@
           "  about        who is umar?\n" +
           "  skills       tech stack\n" +
           "  projects     featured work\n" +
-          "  freelance    live client sites\n" +
+          "  paidwork     live client sites\n" +
           "  experience   internships\n" +
           "  education    degree & college\n" +
           "  publication  accepted research\n" +
@@ -536,14 +536,14 @@
         );
       },
       about: function () {
-        print("Mahmmed Umar Faaruk, AI/ML engineer & freelance web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 builds shipped · deep-learning object detection research\naccepted for publication. Builds systems that learn, adapt and ship.");
+        print("Mahmmed Umar Faaruk, AI/ML engineer & web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 builds shipped · deep-learning object detection research\naccepted for publication. Builds systems that learn, adapt and ship.");
       },
       skills: function () {
         print("<span class='t-accent'>langs</span>   python · sql · javascript · typescript\n<span class='t-accent'>ml</span>      pytorch · cnn/lstm · yolov11 · opencv · nlp · federated learning\n<span class='t-accent'>genai</span>   prompt engineering · langchain · groq · dify.ai · llm fine-tuning\n<span class='t-accent'>web</span>     react · next.js · vite · tailwind css · firebase\n<span class='t-accent'>cloud</span>   aws · render · vercel · streamlit cloud · fastapi · django · docker\n<span class='t-accent'>db</span>      postgresql · supabase · firestore\n<span class='t-accent'>devops</span>  git · github actions ci/cd · rest api design · unit testing");
       },
       projects: function () {
         print(
-          "<span class='t-accent'>client work</span>, type <span class='t-accent'>freelance</span> for links\n" +
+          "<span class='t-accent'>client work</span>, type <span class='t-accent'>paidwork</span> for links\n" +
           "  Edunox (15k+ launch impressions) · Strategic Arc dashboard\n" +
           "  Krishna House · Jobly · Raya · Salt & Pepper · Bazaar Premier\n" +
           "  Café Spice · Aerowash · Founder & Growth · Aura Villa\n" +
@@ -555,7 +555,7 @@
           "\n3. Craft Connect: AWS + Supabase, offline-sync\n4. Tune Buddy: LLM chatbot (Dify.ai)\n5. Chess Buddy: Stockfish engine + Streamlit"
         );
       },
-      freelance: function () {
+      paidwork: function () {
         print(
           "<span class='t-ok'>client work</span> (11 builds shipped):\n" +
           "  <span class='t-accent'>edunox</span>  - ai study platform · 15,000+ launch impressions\n" +
@@ -575,7 +575,7 @@
         );
       },
       experience: function () {
-        print("<span class='t-accent'>Freelance</span>: Web Developer & AI Engineer (ongoing)\n  11 builds · next.js dashboards · edunox · qr ordering demo\n<span class='t-accent'>Viswam AI</span>: AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span>: Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
+        print("<span class='t-accent'>Paid work</span>: Web Developer & AI Engineer (ongoing)\n  11 builds · next.js dashboards · edunox · qr ordering demo\n<span class='t-accent'>Viswam AI</span>: AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span>: Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
       },
       education: function () {
         print("B.Tech, Computer Science & Engineering (AI & ML)\nSreyas Institute of Engineering and Technology, Hyderabad\nGraduated July 2025");
