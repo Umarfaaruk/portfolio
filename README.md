@@ -21,7 +21,7 @@ Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk** — AI/ML 
 
 | Project | Domain | Result |
 |---|---|---|
-| Edunox — AI study platform | Freelance / AI product | Launched — **15,000+ LinkedIn impressions**, engagement from Oracle & Morgan Stanley professionals |
+| [Edunox](https://study-buddy-ai-nu-seven.vercel.app) — AI study platform (now StudyBuddy AI) | Freelance / AI product | Launched — **15,000+ LinkedIn impressions**, engagement from Oracle & Morgan Stanley professionals |
 | Strategic Arc Consultants — analytics dashboard | Freelance / consulting | Delivered — replaced manual reporting with a live Next.js + TypeScript interface |
 | [Krishna House of Fine Jewellery](https://krishna-house-of-fine-jewellery.vercel.app) | Freelance / luxury retail | Live client site |
 | [Jobly](https://jobly-pearl.vercel.app) — ATS resumes & job matching | Freelance / AI product | Live |

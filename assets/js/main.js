@@ -604,6 +604,7 @@
         print(
           "<span class='t-ok'>client work</span> — 11 builds shipped:\n" +
           "  <span class='t-accent'>edunox</span>  — ai study platform · 15,000+ launch impressions\n" +
+          "    " + LINK("https://study-buddy-ai-nu-seven.vercel.app", "live as StudyBuddy AI") + "\n" +
           "  <span class='t-accent'>strategic arc</span>  — next.js analytics dashboard (private)\n" +
           "live links below:\n" +
           "  " + LINK("https://krishna-house-of-fine-jewellery.vercel.app", "krishna house") + "  — heritage fine jewellery\n" +
