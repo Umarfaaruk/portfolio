@@ -878,6 +878,7 @@ a.contact-item:hover { border-color: var(--primary); transform: translateX(5px);
 }
 
 @media (max-width: 860px) {
+  #bg-canvas { opacity: 0.35; }
   .nav-toggle { display: flex; }
 
   .nav-links {
