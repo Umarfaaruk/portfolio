@@ -581,7 +581,7 @@
         );
       },
       about: function () {
-        print("Mahmmed Umar Faaruk — AI/ML engineer & freelance web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 client builds shipped · published researcher in deep-learning\nobject detection. Builds systems that learn, adapt and ship.");
+        print("Mahmmed Umar Faaruk — AI/ML engineer & freelance web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 builds shipped · published researcher in deep-learning\nobject detection. Builds systems that learn, adapt and ship.");
       },
       skills: function () {
         print("<span class='t-accent'>langs</span>   python · sql · javascript · typescript\n<span class='t-accent'>ml</span>      pytorch · cnn/lstm · yolov11 · opencv · nlp · federated learning\n<span class='t-accent'>genai</span>   prompt engineering · langchain · groq · dify.ai · llm fine-tuning\n<span class='t-accent'>web</span>     react · next.js · vite · tailwind css · firebase\n<span class='t-accent'>cloud</span>   aws · render · vercel · streamlit cloud · fastapi · django · docker\n<span class='t-accent'>db</span>      postgresql · supabase · firestore\n<span class='t-accent'>devops</span>  git · github actions ci/cd · rest api design · unit testing");
@@ -620,7 +620,7 @@
         );
       },
       experience: function () {
-        print("<span class='t-accent'>Freelance</span> — Web Developer & AI Engineer (ongoing)\n  11 client builds · next.js dashboards · edunox · qr ordering saas\n<span class='t-accent'>Viswam AI</span> — AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span> — Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
+        print("<span class='t-accent'>Freelance</span> — Web Developer & AI Engineer (ongoing)\n  11 builds · next.js dashboards · edunox · qr ordering saas\n<span class='t-accent'>Viswam AI</span> — AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span> — Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
       },
       education: function () {
         print("B.Tech, Computer Science & Engineering (AI & ML)\nSreyas Institute of Engineering and Technology, Hyderabad\nGraduated July 2025");

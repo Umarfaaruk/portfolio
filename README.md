@@ -1,6 +1,6 @@
 # Umar Faaruk — AI/ML Engineer Portfolio
 
-Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk** — AI/ML engineer and freelance web developer from Hyderabad, India. 11 client builds shipped, plus published deep-learning research.
+Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk** — AI/ML engineer and freelance web developer from Hyderabad, India. 11 builds, plus published deep-learning research.
 
 **Live site:** https://umarfaaruk.github.io/portfolio/
 
