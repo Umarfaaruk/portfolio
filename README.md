@@ -2,20 +2,20 @@
 
 Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk** — AI/ML engineer and freelance web developer from Hyderabad, India. 11 builds, plus deep-learning research accepted for publication.
 
-**Live site:** https://umarfaaruk.github.io/portfolio/
+**Live site:** https://mahmmed-umar-faaruk.vercel.app/
 
 ## Highlights
 
 - 🎨 Dark **editorial** design — condensed **Oswald** display type on **Inter** body copy, generous whitespace, freelance-first layout
-- 🌌 Three.js **r160 (ES modules + import maps)** background — particle field that morphs into 7 formations as you scroll (sphere → galaxy → DNA helix → grid → torus knot → cube lattice → vortex), recolored for light theme, with neural synapse lines and cursor-repulsion physics
+- 🌌 Three.js **r160 (ES modules + import maps)** background — particle field that morphs into 7 formations as you scroll (sphere → galaxy → DNA helix → grid → torus knot → cube lattice → vortex), with neural synapse lines and cursor-repulsion physics
 - 🧩 Services section with a scroll-driven progress line + 11 numbered client-work case-study rows
 - ⌨️ Interactive terminal playground (17 commands, incl. a Telugu Matrix rain Easter egg)
 - 🖼️ Custom HUD-style SVG project covers — no stock imagery
-- ⚡ Boot preloader, decoder text effect, kinetic split-character titles, magnetic buttons, custom cursor ring
+- ⚡ Boot preloader, kinetic split-character titles, magnetic buttons, custom cursor ring
 - 🆕 Latest CSS: scroll-driven animations (`animation-timeline: view()`), `@property` animated conic borders
-- 📊 Live GitHub stats via public API; JSON-LD structured data; custom 404
+- 📊 JSON-LD structured data; custom 404
 - 📱 Fully responsive and accessible (focus states, reduced-motion and no-WebGL fallbacks)
-- 🚀 Zero build step — deploys straight to GitHub Pages
+- 🚀 Zero build step — deploys as static files on Vercel
 
 ## Featured work
 
