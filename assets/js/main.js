@@ -68,6 +68,15 @@
     navToggle.setAttribute("aria-expanded", String(open));
   });
 
+  // Escape closes the menu and returns focus to the toggle
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !navLinks.classList.contains("open")) return;
+    navLinks.classList.remove("open");
+    navToggle.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.focus();
+  });
+
   // close menu when a link is clicked
   navLinks.addEventListener("click", function (e) {
     if (e.target.closest("a")) {
@@ -189,9 +198,14 @@
   var projectCards = document.querySelectorAll(".project-card");
 
   filterBtns.forEach(function (btn) {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", function () {
-      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      filterBtns.forEach(function (b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
 
       var filter = btn.getAttribute("data-filter");
       projectCards.forEach(function (card) {
