@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-label="Edunox AI study platform cover">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" role="img" aria-label="StudyBuddy AI study platform cover">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0A0A0A"/><stop offset="1" stop-color="#161616"/>
@@ -62,5 +62,5 @@
     <path d="M28 72 V28 H72"/><path d="M928 28 H972 V72"/>
     <path d="M972 553 V597 H928"/><path d="M72 597 H28 V553"/>
   </g>
-  <text x="44" y="583" font-family="Consolas,Menlo,monospace" font-size="18" fill="#F44A22" fill-opacity="0.8">PRODUCT://EDUNOX · AI STUDY PLATFORM · CI/CD</text>
+  <text x="44" y="583" font-family="Consolas,Menlo,monospace" font-size="18" fill="#F44A22" fill-opacity="0.8">PRODUCT://STUDYBUDDY · AI STUDY PLATFORM · CI/CD</text>
 </svg>

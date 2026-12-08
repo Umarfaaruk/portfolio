@@ -544,7 +544,7 @@
       projects: function () {
         print(
           "<span class='t-accent'>client work</span>, type <span class='t-accent'>paidwork</span> for links\n" +
-          "  Edunox (15k+ launch impressions) · Strategic Arc dashboard\n" +
+          "  StudyBuddy AI (15k+ launch impressions) · Strategic Arc dashboard\n" +
           "  Krishna House · Jobly · Raya · Salt & Pepper · Bazaar Premier\n" +
           "  Café Spice · Aerowash · Founder & Growth · Aura Villa\n" +
           "<span class='t-accent'>research & personal</span>\n" +
@@ -558,8 +558,8 @@
       paidwork: function () {
         print(
           "<span class='t-ok'>client work</span> (11 builds shipped):\n" +
-          "  <span class='t-accent'>edunox</span>  - ai study platform · 15,000+ launch impressions\n" +
-          "    " + LINK("https://study-buddy-ai-nu-seven.vercel.app", "live as StudyBuddy AI") + "\n" +
+          "  <span class='t-accent'>studybuddy ai</span>  - study platform · 15,000+ launch impressions\n" +
+          "    " + LINK("https://study-buddy-ai-nu-seven.vercel.app", "open the live app") + "\n" +
           "  <span class='t-accent'>strategic arc</span>  - next.js analytics dashboard (private)\n" +
           "live links below:\n" +
           "  " + LINK("https://krishna-house-of-fine-jewellery.vercel.app", "krishna house") + "  - heritage fine jewellery\n" +
@@ -575,7 +575,7 @@
         );
       },
       experience: function () {
-        print("<span class='t-accent'>Paid work</span>: Web Developer & AI Engineer (ongoing)\n  11 builds · next.js dashboards · edunox · qr ordering demo\n<span class='t-accent'>Viswam AI</span>: AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span>: Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
+        print("<span class='t-accent'>Paid work</span>: Web Developer & AI Engineer (ongoing)\n  11 builds · next.js dashboards · studybuddy ai · qr ordering demo\n<span class='t-accent'>Viswam AI</span>: AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span>: Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
       },
       education: function () {
         print("B.Tech, Computer Science & Engineering (AI & ML)\nSreyas Institute of Engineering and Technology, Hyderabad\nGraduated July 2025");
