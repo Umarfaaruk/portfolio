@@ -569,7 +569,7 @@
           "  freelance    live client sites\n" +
           "  experience   internships\n" +
           "  education    degree & college\n" +
-          "  publication  published research\n" +
+          "  publication  accepted research\n" +
           "  certs        certifications\n" +
           "  resume       download resume (pdf)\n" +
           "  contact      email / linkedin / github\n" +
@@ -581,7 +581,7 @@
         );
       },
       about: function () {
-        print("Mahmmed Umar Faaruk — AI/ML engineer & freelance web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 builds shipped · published researcher in deep-learning\nobject detection. Builds systems that learn, adapt and ship.");
+        print("Mahmmed Umar Faaruk — AI/ML engineer & freelance web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 builds shipped · deep-learning object detection research\naccepted for publication. Builds systems that learn, adapt and ship.");
       },
       skills: function () {
         print("<span class='t-accent'>langs</span>   python · sql · javascript · typescript\n<span class='t-accent'>ml</span>      pytorch · cnn/lstm · yolov11 · opencv · nlp · federated learning\n<span class='t-accent'>genai</span>   prompt engineering · langchain · groq · dify.ai · llm fine-tuning\n<span class='t-accent'>web</span>     react · next.js · vite · tailwind css · firebase\n<span class='t-accent'>cloud</span>   aws · render · vercel · streamlit cloud · fastapi · django · docker\n<span class='t-accent'>db</span>      postgresql · supabase · firestore\n<span class='t-accent'>devops</span>  git · github actions ci/cd · rest api design · unit testing");
@@ -595,7 +595,7 @@
           "<span class='t-accent'>research & personal</span>\n" +
           "1. Adaptive AI-SIEM — 99% acc, federated learning + blockchain\n   " +
           LINK("https://github.com/Umarfaaruk/Adaptive-AI-SIEM-for-Cyber-Threats", "github.com/Umarfaaruk/Adaptive-AI-SIEM-for-Cyber-Threats") +
-          "\n2. Fire & Smoke Detection — 93.5% mAP @ 60 FPS <span class='t-ok'>[published]</span>\n   " +
+          "\n2. Fire & Smoke Detection — 93.5% mAP @ 60 FPS <span class='t-ok'>[in press]</span>\n   " +
           LINK("https://github.com/Umarfaaruk/Fire-and-Smoke-detection", "github.com/Umarfaaruk/Fire-and-Smoke-detection") +
           "\n3. Craft Connect — AWS + Supabase, offline-sync\n4. Tune Buddy — LLM chatbot (Dify.ai)\n5. Chess Buddy — Stockfish engine + Streamlit"
         );
@@ -715,7 +715,7 @@
   try {
     console.log(
       "%c<UF/> %cHey, you found the console! 🕵️\n" +
-      "%cI'm Umar — AI/ML engineer & published researcher.\n" +
+      "%cI'm Umar — AI/ML engineer & researcher.\n" +
       "This site: vanilla JS + Three.js, zero frameworks, zero errors.\n" +
       "Try the terminal section, or just email me: umarfaaruk154246@gmail.com",
       "font-size:20px;font-weight:bold;color:#00d4ff",
