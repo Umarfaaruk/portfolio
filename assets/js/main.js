@@ -343,33 +343,6 @@
     });
   });
 
-  /* ===== Decoder effect: name scrambles into place ===== */
-  (function () {
-    var nameEl = document.querySelector(".hero-title .gradient-text");
-    if (!nameEl || reduceMotion) return;
-    var final = nameEl.textContent;
-    var glyphs = "!<>-_\\/[]{}=+*^?#01";
-    var start = null;
-    var duration = 1100;
-
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
-      var lock = Math.floor(p * final.length);
-      var s = final.slice(0, lock);
-      for (var i = lock; i < final.length; i++) {
-        s += final[i] === " " ? " " : glyphs[Math.floor(Math.random() * glyphs.length)];
-      }
-      nameEl.textContent = s;
-      if (p < 1) {
-        requestAnimationFrame(step);
-      } else {
-        nameEl.textContent = final;
-      }
-    }
-    setTimeout(function () { requestAnimationFrame(step); }, 600);
-  })();
-
   /* ===== Kinetic section titles: characters stagger in ===== */
   if (!reduceMotion) {
     document.querySelectorAll(".section-title").forEach(function (title) {
@@ -407,21 +380,6 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
   }, { passive: true });
-
-  /* ===== Rotating greeting (a nod to the Telugu LLM work) ===== */
-  var greetEl = document.getElementById("greet");
-  if (greetEl && !reduceMotion) {
-    var greetings = ["Hi", "నమస్తే", "Hello", "Namaste"];
-    var gi = 0;
-    setInterval(function () {
-      greetEl.classList.add("greet-out");
-      setTimeout(function () {
-        gi = (gi + 1) % greetings.length;
-        greetEl.textContent = greetings[gi];
-        greetEl.classList.remove("greet-out");
-      }, 320);
-    }, 3200);
-  }
 
   /* ===== Matrix rain Easter egg (Telugu edition) ===== */
   var matrixRaf = null;
