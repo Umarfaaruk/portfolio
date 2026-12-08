@@ -600,6 +600,8 @@ body.cursor-active #cursor-ring { opacity: 1; }
 .project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
 .project-card:hover .project-img img { transform: scale(1.05); }
 
+.demo-note { align-self: center; font-size: 0.75rem; color: var(--text-muted); }
+
 .project-badge {
   position: absolute; top: 14px; right: 14px; padding: 6px 14px;
   background: var(--primary); color: #fff;
