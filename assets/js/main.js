@@ -1,4 +1,4 @@
-/* Umar Faaruk portfolio — interactions */
+/* Umar Faaruk portfolio: interactions */
 (function () {
   "use strict";
 
@@ -45,7 +45,7 @@
     }
 
     setTimeout(nextLine, 260);
-    // absolute failsafe — never trap the visitor behind the overlay
+    // absolute failsafe: never trap the visitor behind the overlay
     setTimeout(finish, 3200);
   })();
 
@@ -290,7 +290,7 @@
     });
   }
 
-  /* ===== Contact form (mailto — works on a static site) ===== */
+  /* ===== Contact form (mailto: works on a static site) ===== */
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
 
@@ -323,7 +323,7 @@
     var mailSubject = subject.value.trim() || "Portfolio contact from " + name.value.trim();
     var body =
       "Hi Umar,\n\n" + message.value.trim() +
-      "\n\n— " + name.value.trim() + " (" + email.value.trim() + ")";
+      "\n\n- " + name.value.trim() + " (" + email.value.trim() + ")";
 
     window.location.href =
       "mailto:umarfaaruk154246@gmail.com" +
@@ -536,58 +536,58 @@
         );
       },
       about: function () {
-        print("Mahmmed Umar Faaruk — AI/ML engineer & freelance web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 builds shipped · deep-learning object detection research\naccepted for publication. Builds systems that learn, adapt and ship.");
+        print("Mahmmed Umar Faaruk, AI/ML engineer & freelance web developer,\nHyderabad, India. B.Tech CSE (AI & ML), Sreyas Institute, 2025.\n11 builds shipped · deep-learning object detection research\naccepted for publication. Builds systems that learn, adapt and ship.");
       },
       skills: function () {
         print("<span class='t-accent'>langs</span>   python · sql · javascript · typescript\n<span class='t-accent'>ml</span>      pytorch · cnn/lstm · yolov11 · opencv · nlp · federated learning\n<span class='t-accent'>genai</span>   prompt engineering · langchain · groq · dify.ai · llm fine-tuning\n<span class='t-accent'>web</span>     react · next.js · vite · tailwind css · firebase\n<span class='t-accent'>cloud</span>   aws · render · vercel · streamlit cloud · fastapi · django · docker\n<span class='t-accent'>db</span>      postgresql · supabase · firestore\n<span class='t-accent'>devops</span>  git · github actions ci/cd · rest api design · unit testing");
       },
       projects: function () {
         print(
-          "<span class='t-accent'>client work</span> — type <span class='t-accent'>freelance</span> for links\n" +
+          "<span class='t-accent'>client work</span>, type <span class='t-accent'>freelance</span> for links\n" +
           "  Edunox (15k+ launch impressions) · Strategic Arc dashboard\n" +
           "  Krishna House · Jobly · Raya · Salt & Pepper · Bazaar Premier\n" +
           "  Café Spice · Aerowash · Founder & Growth · Aura Villa\n" +
           "<span class='t-accent'>research & personal</span>\n" +
-          "1. Adaptive AI-SIEM — 99% acc, federated learning + blockchain\n   " +
+          "1. Adaptive AI-SIEM: 99% acc, federated learning + blockchain\n   " +
           LINK("https://github.com/Umarfaaruk/Adaptive-AI-SIEM-for-Cyber-Threats", "github.com/Umarfaaruk/Adaptive-AI-SIEM-for-Cyber-Threats") +
-          "\n2. Fire & Smoke Detection — 93.5% mAP @ 60 FPS <span class='t-ok'>[in press]</span>\n   " +
+          "\n2. Fire & Smoke Detection: 93.5% mAP @ 60 FPS <span class='t-ok'>[in press]</span>\n   " +
           LINK("https://github.com/Umarfaaruk/Fire-and-Smoke-detection", "github.com/Umarfaaruk/Fire-and-Smoke-detection") +
-          "\n3. Craft Connect — AWS + Supabase, offline-sync\n4. Tune Buddy — LLM chatbot (Dify.ai)\n5. Chess Buddy — Stockfish engine + Streamlit"
+          "\n3. Craft Connect: AWS + Supabase, offline-sync\n4. Tune Buddy: LLM chatbot (Dify.ai)\n5. Chess Buddy: Stockfish engine + Streamlit"
         );
       },
       freelance: function () {
         print(
-          "<span class='t-ok'>client work</span> — 11 builds shipped:\n" +
-          "  <span class='t-accent'>edunox</span>  — ai study platform · 15,000+ launch impressions\n" +
+          "<span class='t-ok'>client work</span> (11 builds shipped):\n" +
+          "  <span class='t-accent'>edunox</span>  - ai study platform · 15,000+ launch impressions\n" +
           "    " + LINK("https://study-buddy-ai-nu-seven.vercel.app", "live as StudyBuddy AI") + "\n" +
-          "  <span class='t-accent'>strategic arc</span>  — next.js analytics dashboard (private)\n" +
+          "  <span class='t-accent'>strategic arc</span>  - next.js analytics dashboard (private)\n" +
           "live links below:\n" +
-          "  " + LINK("https://krishna-house-of-fine-jewellery.vercel.app", "krishna house") + "  — heritage fine jewellery\n" +
-          "  " + LINK("https://raya-by-the-house-of-namya-demo.vercel.app", "raya") + "  — luxury embroidered towels\n" +
-          "  " + LINK("https://jobly-pearl.vercel.app", "jobly") + "  — ATS resumes & job matching\n" +
-          "  " + LINK("https://qr-table-ordering-system.vercel.app", "café spice") + "  — QR table ordering\n" +
-          "  " + LINK("https://bazaar-premier.vercel.app", "bazaar premier") + "  — dubai classifieds marketplace\n" +
-          "  " + LINK("https://founder-growth-website.vercel.app", "founder & growth") + "  — VA services site\n" +
-          "  " + LINK("https://aerowash-lac.vercel.app", "aerowash") + "  — waterless car wash, hyd\n" +
-          "  " + LINK("https://villa-demo-lemon.vercel.app", "aura villa") + "  — luxury stays concept\n" +
+          "  " + LINK("https://krishna-house-of-fine-jewellery.vercel.app", "krishna house") + "  - heritage fine jewellery\n" +
+          "  " + LINK("https://raya-by-the-house-of-namya-demo.vercel.app", "raya") + "  - luxury embroidered towels\n" +
+          "  " + LINK("https://jobly-pearl.vercel.app", "jobly") + "  - ATS resumes & job matching\n" +
+          "  " + LINK("https://qr-table-ordering-system.vercel.app", "café spice") + "  - QR table ordering\n" +
+          "  " + LINK("https://bazaar-premier.vercel.app", "bazaar premier") + "  - dubai classifieds marketplace\n" +
+          "  " + LINK("https://founder-growth-website.vercel.app", "founder & growth") + "  - VA services site\n" +
+          "  " + LINK("https://aerowash-lac.vercel.app", "aerowash") + "  - waterless car wash, hyd\n" +
+          "  " + LINK("https://villa-demo-lemon.vercel.app", "aura villa") + "  - luxury stays concept\n" +
           "in progress: a scroll-animated site for a yoga studio\n" +
           "hiring for a project? run <span class='t-accent'>sudo hire-me</span>"
         );
       },
       experience: function () {
-        print("<span class='t-accent'>Freelance</span> — Web Developer & AI Engineer (ongoing)\n  11 builds · next.js dashboards · edunox · qr ordering demo\n<span class='t-accent'>Viswam AI</span> — AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span> — Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
+        print("<span class='t-accent'>Freelance</span>: Web Developer & AI Engineer (ongoing)\n  11 builds · next.js dashboards · edunox · qr ordering demo\n<span class='t-accent'>Viswam AI</span>: AI Developer Intern (May–Jul 2025)\n  India's first Telugu LLM · AWS · FastAPI gateway · Supabase sync\n<span class='t-accent'>Intrainz</span>: Web Dev Intern (Oct–Dec 2024)\n  3 JavaScript apps: calculator, e-commerce, task manager");
       },
       education: function () {
         print("B.Tech, Computer Science & Engineering (AI & ML)\nSreyas Institute of Engineering and Technology, Hyderabad\nGraduated July 2025");
       },
       publication: function () {
-        print("<span class='t-ok'>Employing Deep Learning Paradigms for Fire and Smoke Detection</span>\nAccepted — AI Health Care book, 2025 (in press)\n+ technical articles on NumPy and Python functions (2026)");
+        print("<span class='t-ok'>Employing Deep Learning Paradigms for Fire and Smoke Detection</span>\nAccepted: AI Health Care book, 2025 (in press)\n+ technical articles on NumPy and Python functions (2026)");
       },
       certs: function () {
-        print("· AWS APAC Solutions Architecture — Forage (2025)\n· Generative AI Workshop — Growth School (2026)\n· Goldman Sachs Software Engineering — Forage (2025)\n· Tata Data Visualization — Forage (2025)\n· ML Workshops — Innomatics (2025), IEEE Sreyas (2023)");
+        print("· AWS APAC Solutions Architecture, Forage (2025)\n· Generative AI Workshop, Growth School (2026)\n· Goldman Sachs Software Engineering, Forage (2025)\n· Tata Data Visualization, Forage (2025)\n· ML Workshops, Innomatics (2025), IEEE Sreyas (2023)");
       },
       resume: function () {
-        print("fetching resume.pdf ... <span class='t-ok'>done</span> — opening in a new tab.");
+        print("fetching resume.pdf ... <span class='t-ok'>done</span>, opening in a new tab.");
         window.open("./assets/Umar-Faaruk-Resume.pdf", "_blank", "noopener");
       },
       contact: function () {
@@ -596,17 +596,17 @@
           "\ngithub   " + LINK("https://github.com/Umarfaaruk", "github.com/Umarfaaruk"));
       },
       whoami: function () {
-        print("visitor — possibly a recruiter with excellent taste 👀");
+        print("visitor, possibly a recruiter with excellent taste 👀");
       },
       namaste: function () {
-        print("<span class='t-accent'>నమస్కారం!</span> 🙏 — I helped build India's first Telugu LLM\nat Viswam AI with Swecha, IIIT Hyderabad and Meta.");
+        print("<span class='t-accent'>నమస్కారం!</span> 🙏 I helped build India's first Telugu LLM\nat Viswam AI with Swecha, IIIT Hyderabad and Meta.");
       },
       matrix: function () {
         if (reduceMotion) {
-          print("matrix disabled — your system prefers reduced motion, and I respect that.");
+          print("matrix disabled, your system prefers reduced motion, and I respect that.");
           return;
         }
-        print("<span class='t-ok'>wake up, neo...</span> the rain speaks Telugu here.\n(press <span class='t-accent'>Esc</span> or type <span class='t-accent'>matrix off</span> to exit — auto-exits in 15s)");
+        print("<span class='t-ok'>wake up, neo...</span> the rain speaks Telugu here.\n(press <span class='t-accent'>Esc</span> or type <span class='t-accent'>matrix off</span> to exit; auto-exits in 15s)");
         startMatrix();
       },
       "matrix off": function () {
@@ -617,10 +617,10 @@
         out.innerHTML = "";
       },
       "sudo hire-me": function () {
-        print("<span class='t-ok'>permission granted ✓</span> — opening mail client with the good news...");
+        print("<span class='t-ok'>permission granted ✓</span>, opening mail client with the good news...");
         setTimeout(function () {
           window.location.href = "mailto:umarfaaruk154246@gmail.com?subject=" +
-            encodeURIComponent("Let's talk — found you via the portfolio terminal") +
+            encodeURIComponent("Let's talk: found you via the portfolio terminal") +
             "&body=" + encodeURIComponent("Hi Umar,\n\nI ran `sudo hire-me` in your portfolio and it worked.\n");
         }, 700);
       }
@@ -637,7 +637,7 @@
       if (commands[cmd]) {
         commands[cmd]();
       } else {
-        print("command not found: <span class='t-err'>" + esc(cmd) + "</span> — try <span class='t-accent'>help</span>");
+        print("command not found: <span class='t-err'>" + esc(cmd) + "</span>, try <span class='t-accent'>help</span>");
       }
     }
 
@@ -663,14 +663,14 @@
       if (e.target.tagName !== "A") input.focus({ preventScroll: true });
     });
 
-    print("<span class='t-accent'>umar-portfolio</span> v2.0 — neural interface online.\ntype <span class='t-accent'>help</span> to see what I can do.");
+    print("<span class='t-accent'>umar-portfolio</span> v2.0: neural interface online.\ntype <span class='t-accent'>help</span> to see what I can do.");
   })();
 
   /* ===== Console Easter egg for the devtools crowd ===== */
   try {
     console.log(
       "%c<UF/> %cHey, you found the console! 🕵️\n" +
-      "%cI'm Umar — AI/ML engineer & researcher.\n" +
+      "%cI'm Umar, AI/ML engineer & researcher.\n" +
       "This site: vanilla JS + Three.js, zero frameworks, zero errors.\n" +
       "Try the terminal section, or just email me: umarfaaruk154246@gmail.com",
       "font-size:20px;font-weight:bold;color:#00d4ff",
