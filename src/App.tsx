@@ -133,7 +133,7 @@ export default function App() {
         },
       ]}
       certs={[
-        { title: "Summer of AI Internship (Certificate of Participation)", issuer: "Viswam AI, with Swecha, IIIT Hyderabad and Meta", year: "2025", image: "/assets/certs/vswam-ai-internship.jpg", href: "https://learning.swecha.org/mod/customcert/verify_certificate.php" },
+        { title: "Summer of AI Internship (Certificate of Participation)", issuer: "Viswam AI, with Swecha, IIIT Hyderabad and Meta", year: "2025", image: "/assets/certs/swecha-summer-internship.jpg", href: "https://learning.swecha.org/mod/customcert/verify_certificate.php" },
         { title: "Web Development Internship", issuer: "Intrainz", year: "2024", image: "/assets/certs/intrainz-internship.jpg" },
         { title: "Industrial Training", issuer: "Intrainz", year: "2024", image: "/assets/certs/intrainz-industrial-training.jpg" },
         { title: "Generative AI Workshop", issuer: "Growth School", year: "2026", image: "/assets/certs/growth-school-genai.jpg", href: "https://learners.growthschool.io/certificate/7400d506-5c00-4032-979a-8f1adc1fd591" },
