@@ -72,7 +72,16 @@ export type MgnEducation = { title: string; place?: string; period?: string; cir
 export type MgnLanguage = { name: string; level: string; value: number }
 export type MgnFact = { doodle: MgnDoodle; text: string }
 export type MgnLink = { label: string; href: string }
-export type MgnSection = "cover" | "hello" | "education" | "skills" | "projects" | "cases" | "facts" | "thanks"
+export type MgnCert = {
+  title: string
+  issuer: string
+  year?: string
+  /** Certificate picture (opens larger on click). */
+  image?: string
+  /** Credential or verification link. */
+  href?: string
+}
+export type MgnSection = "cover" | "hello" | "education" | "skills" | "projects" | "cases" | "certs" | "facts" | "thanks"
 
 export type MarginaliaPortfolioTemplateProps = {
   name?: string
@@ -105,6 +114,7 @@ export type MarginaliaPortfolioTemplateProps = {
   projectsNote?: string
   projects?: MgnProject[]
   facts?: MgnFact[]
+  certs?: MgnCert[]
   /** A handwritten line beside the Fun Facts heading. */
   factsNote?: string
   thanks?: string
@@ -689,7 +699,7 @@ const DEFAULTS = {
   ] as MgnLink[],
   letter:
     "While I may be a junior with limited experience, I've got a passion for design and a drive to learn and grow.\n\nI'm not afraid of new challenges, and I'm confident that my creativity and curiosity would make me a valuable addition to your team.\n\nI know it may be a leap to take a chance on me, but with the right guidance I believe I can become the best designer you've ever hired.",
-  sections: ["cover", "hello", "education", "skills", "projects", "cases", "facts", "thanks"] as MgnSection[],
+  sections: ["cover", "hello", "education", "skills", "projects", "cases", "certs", "facts", "thanks"] as MgnSection[],
 }
 
 const SECTION_LABEL: { [k: string]: string } = {
@@ -699,6 +709,7 @@ const SECTION_LABEL: { [k: string]: string } = {
   skills: "skills",
   projects: "projects",
   cases: "case studies",
+  certs: "certifications",
   facts: "fun facts",
   thanks: "thank you",
 }
@@ -900,6 +911,28 @@ const CSS = `
 .mgn-case-wrap .mgn-case-note{left:-2%;bottom:2%;transform:rotate(-5deg)}
 .mgn-case-wrap[data-flip=true] .mgn-case-note{left:auto;right:-2%;text-align:right;transform:rotate(5deg)}
 
+/* certifications */
+.mgn-certs{max-width:1400px;margin:0 auto}
+.mgn-cert-grid{list-style:none;margin:clamp(30px,4cqi,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4cqi,60px) clamp(20px,3.4cqi,52px)}
+.mgn-cert{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.mgn-cert-img{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#fff;border:1px solid var(--rule);box-shadow:0 18px 36px -24px rgba(0,0,0,.45);margin-bottom:8px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mgn-cert:nth-child(odd) .mgn-cert-img{transform:rotate(-1.2deg)}
+.mgn-cert:nth-child(even) .mgn-cert-img{transform:rotate(1deg)}
+button.mgn-cert-img{cursor:zoom-in}
+button.mgn-cert-img:hover,button.mgn-cert-img:focus-visible{transform:rotate(0) scale(1.03)}
+.mgn-cert-img img{width:100%;height:100%;object-fit:contain;max-width:none}
+.mgn-cert-blank{display:grid;place-items:center;background:transparent;border:1.5px dashed var(--mgn-pen);box-shadow:none}
+.mgn-cert-blank span{font-size:clamp(34px,4cqi,60px);opacity:.7}
+.mgn-cert-t{font-weight:500;font-size:clamp(15px,1.3cqi,19px);line-height:1.3;color:var(--fg)}
+.mgn-cert-s{font-size:clamp(12px,.98cqi,14px);color:var(--muted)}
+.mgn-cert-link{font-size:clamp(19px,1.8cqi,26px);color:var(--mgn-pen);border-bottom:1.5px solid transparent;transition:border-color .25s}
+.mgn-cert-link:hover,.mgn-cert-link:focus-visible{border-color:var(--mgn-pen)}
+.mgn-lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,20,22,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:96px clamp(16px,5cqi,80px) 28px;cursor:zoom-out}
+.mgn-lightbox img{max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:6px;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);cursor:default}
+.mgn-lightbox-c{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-size:14px;color:#ecebe7;cursor:default}
+.mgn-lightbox-c a{font-size:24px;color:#aeb3ff}
+.mgn-lightbox-x{position:absolute;top:64px;right:clamp(18px,5cqi,80px);font-size:26px;color:#aeb3ff}
+
 /* facts */
 .mgn-facts{max-width:1400px;margin:0 auto}
 .mgn-facts-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
@@ -951,6 +984,7 @@ const CSS = `
   .mgn-facts-head .mgn-hd{order:-1}
   .mgn-deal-note{text-align:left}
   .mgn-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mgn-cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mgn-fact:nth-child(n){transform:none}
   .mgn-fact:nth-child(even){transform:translateY(26px)}
 }
@@ -960,6 +994,7 @@ const CSS = `
   .mgn-bar>:nth-child(2){justify-self:start}
   .mgn-bar-name{display:none}
   .mgn-skill-list{columns:1}
+  .mgn-cert-grid{grid-template-columns:minmax(0,1fr)}
   .mgn-index ol{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}
   .mgn-card{width:23cqi}
   .mgn-row{gap:22px 12px}
@@ -1922,6 +1957,63 @@ function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number;
   )
 }
 
+function Certs({ info, certs }: { info: SheetInfo; certs: MgnCert[] }) {
+  const [open, setOpen] = React.useState(-1)
+  React.useEffect(() => {
+    if (open < 0) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(-1)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open])
+  const cur = open >= 0 ? certs[open] : null
+  return (
+    <Sheet info={info}>
+      <div className="mgn-certs">
+        <Heading text="Certifications" seed={21} />
+        <ul className="mgn-cert-grid">
+          {certs.map((c, i) => (
+            <li className="mgn-cert" key={i}>
+              {c.image ? (
+                <button className="mgn-cert-img" onClick={() => setOpen(i)} aria-label={"View certificate: " + c.title}>
+                  <img src={c.image} alt={c.title + " certificate"} loading="lazy" />
+                </button>
+              ) : (
+                <div className="mgn-cert-img mgn-cert-blank" aria-hidden="true">
+                  <span className="mgn-hand">{c.year}</span>
+                </div>
+              )}
+              <div className="mgn-cert-t">{c.title}</div>
+              <div className="mgn-cert-s">
+                {c.issuer}
+                {c.year ? " · " + c.year : ""}
+              </div>
+              {c.href && (
+                <a className="mgn-cert-link mgn-hand" href={c.href} target="_blank" rel="noopener noreferrer">
+                  view credential →
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {cur && cur.image && (
+        <div className="mgn-lightbox" role="dialog" aria-modal="true" aria-label={cur.title} onClick={() => setOpen(-1)}>
+          <button className="mgn-lightbox-x mgn-hand" onClick={() => setOpen(-1)}>close</button>
+          <img src={cur.image} alt={cur.title + " certificate"} onClick={(e) => e.stopPropagation()} />
+          <div className="mgn-lightbox-c" onClick={(e) => e.stopPropagation()}>
+            <span>{cur.title}, {cur.issuer}</span>
+            {cur.href && (
+              <a className="mgn-hand" href={cur.href} target="_blank" rel="noopener noreferrer">view credential →</a>
+            )}
+          </div>
+        </div>
+      )}
+    </Sheet>
+  )
+}
+
 function Facts({ info, facts, note }: { info: SheetInfo; facts: MgnFact[]; note: string }) {
   const redraw = (e: React.MouseEvent) => {
     if (reducedMotion()) return
@@ -2140,6 +2232,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
     projectsNote = DEFAULTS.projectsNote,
     projects = DEFAULT_PROJECTS,
     facts = DEFAULTS.facts,
+    certs = [] as MgnCert[],
     factsNote = DEFAULTS.factsNote,
     thanks = DEFAULTS.thanks,
     email = DEFAULTS.email,
@@ -2171,10 +2264,12 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
       if (projects.length) push(s, s, SECTION_LABEL[s], "night")
     } else if (s === "facts") {
       if (facts.length) push(s, s, SECTION_LABEL[s], "night")
+    } else if (s === "certs") {
+      if (certs.length) push(s, s, SECTION_LABEL[s], "paper")
     }
     else push(s, s, SECTION_LABEL[s] || s, "paper")
   }
-  const animKey = sheets.map((s) => s.info.id + s.info.tone).join("|") + "|" + traits.length + "|" + facts.length
+  const animKey = sheets.map((s) => s.info.id + s.info.tone).join("|") + "|" + traits.length + "|" + facts.length + "|" + certs.length
 
   const jump = React.useCallback((id: string) => {
     const el = rootRef.current && (rootRef.current.querySelector('[data-sheet="' + id + '"]') as HTMLElement | null)
@@ -2427,6 +2522,8 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
             return <Deal key={info.id} info={info} projects={projects} note={projectsNote} onOpen={(k) => jump("case-" + k)} />
           case "cases":
             return <Case key={info.id} info={info} p={projects[i]} i={i} flip={caseN++ % 2 === 1} />
+          case "certs":
+            return <Certs key={info.id} info={info} certs={certs} />
           case "facts":
             return <Facts key={info.id} info={info} facts={facts} note={factsNote} />
           case "thanks":

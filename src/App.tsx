@@ -132,6 +132,14 @@ export default function App() {
           tag: "published research",
         },
       ]}
+      certs={[
+        { title: "AWS APAC Solution Architecture", issuer: "Forage virtual experience", year: "2025" },
+        { title: "Goldman Sachs Software Engineering", issuer: "Forage virtual experience", year: "2025" },
+        { title: "Tata Data Visualization", issuer: "Forage job simulation", year: "2025" },
+        { title: "Generative AI Workshop", issuer: "Growth School", year: "2026" },
+        { title: "Machine Learning Workshop", issuer: "Innomatics Research Labs", year: "2025" },
+        { title: "Machine Learning Workshop", issuer: "IEEE Sreyas", year: "2023" },
+      ]}
       facts={[
         { doodle: "music", text: "I make nostalgic Telugu and Hindi music reels" },
         { doodle: "globe", text: "I work in Telugu, Urdu, Hindi and English" },
