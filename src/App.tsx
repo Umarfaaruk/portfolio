@@ -133,12 +133,16 @@ export default function App() {
         },
       ]}
       certs={[
-        { title: "AWS APAC Solution Architecture", issuer: "Forage virtual experience", year: "2025" },
-        { title: "Goldman Sachs Software Engineering", issuer: "Forage virtual experience", year: "2025" },
-        { title: "Tata Data Visualization", issuer: "Forage job simulation", year: "2025" },
-        { title: "Generative AI Workshop", issuer: "Growth School", year: "2026" },
-        { title: "Machine Learning Workshop", issuer: "Innomatics Research Labs", year: "2025" },
-        { title: "Machine Learning Workshop", issuer: "IEEE Sreyas", year: "2023" },
+        { title: "Summer of AI Internship (Certificate of Participation)", issuer: "Viswam AI, with Swecha, IIIT Hyderabad and Meta", year: "2025", image: "/assets/certs/vswam-ai-internship.jpg", href: "https://learning.swecha.org/mod/customcert/verify_certificate.php" },
+        { title: "Web Development Internship", issuer: "Intrainz", year: "2024", image: "/assets/certs/intrainz-internship.jpg" },
+        { title: "Industrial Training", issuer: "Intrainz", year: "2024", image: "/assets/certs/intrainz-industrial-training.jpg" },
+        { title: "Generative AI Workshop", issuer: "Growth School", year: "2026", image: "/assets/certs/growth-school-genai.jpg", href: "https://learners.growthschool.io/certificate/7400d506-5c00-4032-979a-8f1adc1fd591" },
+        { title: "Python Programming (Certificate of Excellence)", issuer: "Innomatics Research Labs", year: "2026", image: "/assets/certs/innomatics-python.jpg" },
+        { title: "Create a Netflix Clone in 90 Minutes (workshop)", issuer: "HCL GUVI", year: "2026", image: "/assets/certs/guvi-netflix-clone.jpg" },
+        { title: "Solutions Architecture Job Simulation", issuer: "AWS, via Forage", year: "2025", image: "/assets/certs/forage-aws.jpg" },
+        { title: "Software Engineering Job Simulation", issuer: "Goldman Sachs, via Forage", year: "2024", image: "/assets/certs/forage-goldman-sachs.jpg" },
+        { title: "Data Visualisation Job Simulation", issuer: "Tata, via Forage", year: "2024", image: "/assets/certs/forage-tata.jpg" },
+        { title: "Webinar participation, CSE (AI & ML)", issuer: "Sreyas Institute of Engineering and Technology", year: "2024", image: "/assets/certs/sreyas-webinar.jpg" },
       ]}
       facts={[
         { doodle: "music", text: "I make nostalgic Telugu and Hindi music reels" },
