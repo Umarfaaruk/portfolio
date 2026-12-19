@@ -817,7 +817,7 @@ const CSS = `
 .mgn-cvnote svg{display:block;width:clamp(60px,6cqi,90px);height:auto;aspect-ratio:90/60;margin:0 0 6px -6px}
 .mgn-langs{margin-top:clamp(40px,5cqi,80px)}
 .mgn-langs h3{font-family:var(--mgn-display);font-weight:400;font-size:clamp(30px,3.6cqi,56px);margin:0 0 clamp(14px,1.8cqi,24px);color:var(--fg)}
-.mgn-lang{display:grid;grid-template-columns:6.5em 3.5em minmax(0,1fr);align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--rule);font-size:clamp(13px,1.05cqi,15px)}
+.mgn-lang{display:grid;grid-template-columns:6.5em 6.5em minmax(0,1fr);align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--rule);font-size:clamp(13px,1.05cqi,15px)}
 .mgn-lang b{font-weight:500}
 .mgn-lang svg{width:100%;height:16px;overflow:visible}
 
@@ -965,7 +965,7 @@ const CSS = `
   .mgn-row{gap:22px 12px}
   .mgn-deal-stage{padding-top:64px}
   .mgn-card-tag{display:none}
-  .mgn-lang{grid-template-columns:5.5em 3em minmax(0,1fr)}
+  .mgn-lang{grid-template-columns:5.5em 6.5em minmax(0,1fr)}
   .mgn-qr-wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){

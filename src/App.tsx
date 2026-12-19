@@ -17,12 +17,9 @@ export default function App() {
       traits={["AI / ML", "full-stack", "researcher", "ships solo", "Telugu LLM", "open to work"]}
       greeting="Hello."
       bio="I'm an AI/ML engineer and web developer in Hyderabad. I like working at both ends of a product: *models on the back, clean interfaces on the front*. I have shipped 11 builds, from my own study platform StudyBuddy AI to client sites, and my deep-learning work on fire and smoke detection is [accepted for publication]. I'm taking on paid web and AI work, and I'm open to AI/ML engineering roles."
-      educationIntro="B.Tech in CSE (AI & ML), then two internships where I shipped real things: a Telugu LLM initiative and three JavaScript apps."
+      educationIntro="B.Tech in CSE (AI & ML), after a diploma in civil engineering. Alongside it I interned as an AI Developer at Viswam AI (May to Jul 2025) and a Web Development Intern at Intrainz (Oct to Dec 2024)."
       education={[
         { title: "B.Tech, CSE (AI & ML)", place: "Sreyas Institute of Engineering and Technology, Hyderabad", period: "2022 to 2025", circled: true },
-        { title: "AI Developer Intern", place: "Viswam AI (with Swecha, IIIT Hyderabad and Meta)", period: "May to Jul 2025", circled: true },
-        { title: "Web Development Intern", place: "Intrainz", period: "Oct to Dec 2024" },
-        { title: "AWS APAC Solution Architecture", place: "Forage virtual experience", period: "2025" },
         { title: "Diploma in Civil Engineering", place: "Anurag Engineering College, Kodad", period: "2022" },
       ]}
       cvUrl={SITE + "/assets/Umar-Faaruk-Resume.pdf"}
