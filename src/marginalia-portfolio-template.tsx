@@ -64,8 +64,30 @@ export type MgnProject = {
   tone?: "paper" | "night"
   /** A handwritten tag written above its phone on the Projects sheet. */
   tag?: string
+  /** The live site. */
   href?: string
+  /** The public source code. */
+  code?: string
+  /** Lets a section show only some case studies: "cases:key" shows the ones with group "key". */
+  group?: string
+  /** Handwritten steps shown in place of the three phones, for a project without screenshots. */
+  steps?: string[]
 }
+
+/** A smaller piece of work: one card on a group sheet. */
+export type MgnWork = {
+  name: string
+  kind?: string
+  summary: string
+  tools?: string
+  /** A 16:10 screenshot. Without one the card shows `blank` as a handwritten note. */
+  image?: string
+  blank?: string
+  href?: string
+  code?: string
+}
+/** One sheet of related work, shown by the section "group:<id>". */
+export type MgnGroup = { id: string; title: string; label?: string; meta?: string; intro?: string; tone?: "paper" | "night"; items: MgnWork[] }
 
 export type MgnTool = { name: string; mark: string; bg: string; fg: string; note?: string }
 export type MgnEducation = { title: string; place?: string; period?: string; circled?: boolean }
@@ -81,7 +103,7 @@ export type MgnCert = {
   /** Credential or verification link. */
   href?: string
 }
-export type MgnSection = "cover" | "hello" | "education" | "skills" | "projects" | "cases" | "certs" | "facts" | "thanks"
+export type MgnSection = "cover" | "hello" | "education" | "skills" | "projects" | "cases" | `cases:${string}` | `group:${string}` | "certs" | "facts" | "thanks"
 
 export type MarginaliaPortfolioTemplateProps = {
   name?: string
@@ -113,6 +135,7 @@ export type MarginaliaPortfolioTemplateProps = {
   booksNote?: string
   projectsNote?: string
   projects?: MgnProject[]
+  groups?: MgnGroup[]
   facts?: MgnFact[]
   certs?: MgnCert[]
   /** A handwritten line beside the Fun Facts heading. */
@@ -857,7 +880,7 @@ const CSS = `
 .mgn-deal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .mgn-deal-note{position:relative;font-size:clamp(20px,2.1cqi,30px);max-width:12em;text-align:right;transform:rotate(-3deg);margin-top:.6em}
 .mgn-row{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4cqi,40px);flex-wrap:nowrap;min-height:0}
-.mgn-card{position:relative;flex:none;width:clamp(78px,14.2cqi,210px);display:flex;flex-direction:column;align-items:center;will-change:transform}
+.mgn-card{position:relative;flex:none;width:clamp(78px,min(14.2cqi,72cqi / var(--cards,5)),210px);display:flex;flex-direction:column;align-items:center;will-change:transform}
 .mgn-card>button{display:block;width:100%;border-radius:16%/7.4%;transition:transform .45s cubic-bezier(.2,.9,.2,1.2)}
 .mgn-card>button:hover,.mgn-card>button:focus-visible{transform:translateY(-12px) scale(1.04)}
 .mgn-card-label{margin-top:clamp(12px,1.4cqi,20px);font-size:clamp(17px,1.9cqi,27px);white-space:nowrap}
@@ -886,6 +909,7 @@ const CSS = `
 .mgn-case-wrap[data-flip=true] .mgn-case-copy{order:2}
 .mgn-eyebrow{font-size:clamp(19px,1.9cqi,27px)}
 .mgn-case-title{font-size:clamp(56px,8.2cqi,140px);margin:.12em 0 0;color:var(--fg)}
+.mgn-case-title[data-long=true]{font-size:clamp(50px,6.7cqi,116px)}
 .mgn-case-title em{font-style:normal;color:var(--mgn-pen)}
 .mgn-case-copy .mgn-p{max-width:50ch;margin-top:clamp(16px,2cqi,28px)}
 .mgn-challenge{position:relative;margin-top:clamp(22px,2.6cqi,38px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;max-width:34em}
@@ -910,6 +934,33 @@ const CSS = `
 .mgn-case-note svg{display:block;width:60px;height:46px}
 .mgn-case-wrap .mgn-case-note{left:-2%;bottom:2%;transform:rotate(-5deg)}
 .mgn-case-wrap[data-flip=true] .mgn-case-note{left:auto;right:-2%;text-align:right;transform:rotate(5deg)}
+
+.mgn-case-links{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2.4cqi,36px)}
+.mgn-steps{list-style:none;margin:0 auto;padding:0;width:100%;max-width:460px;display:grid;gap:clamp(34px,3.6cqi,52px)}
+.mgn-steps li{position:relative;padding:clamp(14px,1.5cqi,22px) clamp(16px,1.8cqi,26px);border:1.5px solid var(--mgn-pen);border-radius:10px;font-size:clamp(21px,2cqi,29px)}
+.mgn-steps li:nth-child(odd){transform:rotate(-1.4deg)}
+.mgn-steps li:nth-child(even){transform:translateX(5%) rotate(1.2deg)}
+.mgn-steps svg{position:absolute;left:50%;top:100%;width:24px;height:clamp(32px,3.4cqi,50px)}
+
+/* grouped work */
+.mgn-group{max-width:1400px;margin:0 auto}
+.mgn-group .mgn-h2{font-size:clamp(46px,7.4cqi,128px)}
+.mgn-group-meta{font-size:clamp(20px,2cqi,29px);margin-top:clamp(12px,1.4cqi,20px)}
+.mgn-group-intro{max-width:62ch;margin-top:10px}
+.mgn-work-grid{list-style:none;margin:clamp(30px,4cqi,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4cqi,60px) clamp(20px,3.4cqi,52px)}
+.mgn-work-grid[data-pair=true]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px}
+.mgn-work{display:flex;flex-direction:column;align-items:flex-start}
+.mgn-work-img{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:6px;border:1px solid var(--rule);box-shadow:0 18px 36px -24px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mgn-work:nth-child(odd) .mgn-work-img{transform:rotate(-1deg)}
+.mgn-work:nth-child(even) .mgn-work-img{transform:rotate(.8deg)}
+a.mgn-work-img:hover,a.mgn-work-img:focus-visible{transform:rotate(0) scale(1.02)}
+.mgn-work-img img{width:100%;height:100%;object-fit:cover}
+.mgn-work-blank{display:grid;place-items:center;padding:16px;text-align:center;border:1.5px dashed var(--mgn-pen);box-shadow:none;font-size:clamp(24px,2.5cqi,36px)}
+.mgn-work-kind{font-size:clamp(18px,1.6cqi,23px);margin-top:16px}
+.mgn-work-name{font-family:var(--mgn-display);font-weight:400;font-size:clamp(25px,2.3cqi,34px);line-height:1.1;margin:2px 0 0;color:var(--fg)}
+.mgn-work-sum{font-size:clamp(13px,1.02cqi,15px);line-height:1.6;margin:8px 0 0;color:var(--fg)}
+.mgn-work-tools{font-size:clamp(12px,.92cqi,13.5px);line-height:1.5;margin:6px 0 0;color:var(--muted)}
+.mgn-work-links{display:flex;gap:20px;margin-top:6px}
 
 /* certifications */
 .mgn-certs{max-width:1400px;margin:0 auto}
@@ -979,7 +1030,9 @@ button.mgn-cert-img:hover,button.mgn-cert-img:focus-visible{transform:rotate(0) 
   .mgn-hello-copy .mgn-p{text-align:left;hyphens:manual}
   .mgn-sig{right:2%}
   .mgn-row{flex-wrap:wrap;align-content:center;gap:34px 18px}
-  .mgn-card{width:clamp(76px,25cqi,170px)}
+  .mgn-card{width:clamp(68px,19cqi,150px)}
+  .mgn-card-tag{display:none}
+  .mgn-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mgn-deal-head,.mgn-facts-head{flex-direction:column;align-items:flex-start}
   .mgn-facts-head .mgn-hd{order:-1}
   .mgn-deal-note{text-align:left}
@@ -996,8 +1049,11 @@ button.mgn-cert-img:hover,button.mgn-cert-img:focus-visible{transform:rotate(0) 
   .mgn-skill-list{columns:1}
   .mgn-cert-grid{grid-template-columns:minmax(0,1fr)}
   .mgn-index ol{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}
-  .mgn-card{width:23cqi}
+  .mgn-card{width:19cqi}
   .mgn-row{gap:22px 12px}
+  .mgn-card-label{font-size:15px}
+  .mgn-work-blank{aspect-ratio:auto;min-height:110px}
+  .mgn-work-grid,.mgn-work-grid[data-pair=true]{grid-template-columns:minmax(0,1fr)}
   .mgn-deal-stage{padding-top:64px}
   .mgn-card-tag{display:none}
   .mgn-lang{grid-template-columns:5.5em 6.5em minmax(0,1fr)}
@@ -1098,11 +1154,11 @@ function Split({ text }: { text: string }) {
 }
 
 /** A big serif heading whose pen underline morphs from a zig-zag into a swoosh. */
-function Heading({ text, seed, className }: { text: string; seed: number; className?: string }) {
+function Heading({ text, seed, className, long }: { text: string; seed: number; className?: string; long?: boolean }) {
   const m = React.useMemo(() => underlineMorph(300, seed), [seed])
   return (
     <div className="mgn-hd">
-      <h2 className={"mgn-display mgn-h2" + (className ? " " + className : "")}>
+      <h2 className={"mgn-display mgn-h2" + (className ? " " + className : "")} data-long={long || undefined}>
         <Split text={text} />
       </h2>
       <svg className="mgn-uline" viewBox="0 0 300 26" aria-hidden="true">
@@ -1315,11 +1371,11 @@ function Screen({ kind, p, shift }: { kind: MgnScreen; p: MgnProject; shift: num
   if (kind === "cover")
     return (
       <div className="mgn-screen">
-        <Pic src={im(0)} />
+        {im(0) ? <Pic src={im(0)} /> : <div className="mgn-scr-img" style={{ background: "linear-gradient(165deg," + accent + ",#17171a 130%)" }} />}
         <div style={{ ...abs, inset: 0, background: "linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.08) 48%,rgba(0,0,0,.84) 100%)" }} />
         <Status light />
         <div style={{ ...abs, left: "8cqw", right: "8cqw", bottom: "9cqw", color: "#fff" }}>
-          <div style={{ fontFamily: "var(--mgn-display)", fontSize: "15cqw", lineHeight: 0.95 }}>{p.name}</div>
+          <div style={{ fontFamily: "var(--mgn-display)", fontSize: p.name.length > 10 && !p.name.includes(" ") ? "13cqw" : "15cqw", lineHeight: 0.95 }}>{p.name}</div>
           <div style={{ fontSize: "4.4cqw", opacity: 0.86, marginTop: "3cqw", lineHeight: 1.35 }}>{p.tagline || p.kind}</div>
         </div>
       </div>
@@ -1859,7 +1915,7 @@ function Deal({ info, projects, note, onOpen }: { info: SheetInfo; projects: Mgn
             </div>
           )}
         </div>
-        <div className="mgn-row">
+        <div className="mgn-row" style={{ "--cards": projects.length } as React.CSSProperties}>
           {projects.map((p, i) => (
             <div className="mgn-card" key={i}>
               {p.tag && (
@@ -1886,6 +1942,18 @@ function Deal({ info, projects, note, onOpen }: { info: SheetInfo; projects: Mgn
   )
 }
 
+function Visit({ href, text }: { href: string; text: string }) {
+  return (
+    <a className="mgn-visit" href={href} target="_blank" rel="noreferrer">
+      {text}
+      <svg viewBox="0 0 34 16" className="mgn-ink" aria-hidden="true">
+        <path d="M2 9c8-3 18-3 29-1" />
+        <path d="M25 3l6 5-6 5" />
+      </svg>
+    </a>
+  )
+}
+
 function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number; flip: boolean }) {
   const kinds = p.screens && p.screens.length ? p.screens : (["feed", "cover", "detail"] as MgnScreen[])
   const trio = [kinds[0], kinds[1] || kinds[0], kinds[2] || kinds[0]]
@@ -1900,7 +1968,7 @@ function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number;
               {meta ? " · " + meta : ""}
             </span>
           </div>
-          <Heading text={p.name} seed={40 + i} className="mgn-case-title" />
+          <Heading text={p.name} seed={40 + i} className="mgn-case-title" long={p.name.split(" ").some((w) => w.length > 10)} />
           <p className="mgn-p" data-ink>
             <Marked text={p.summary} seed={200 + i * 11} />
           </p>
@@ -1929,29 +1997,79 @@ function Case({ info, p, i, flip }: { info: SheetInfo; p: MgnProject; i: number;
               ))}
             </div>
           )}
-          {p.href && (
-            <a className="mgn-visit" href={p.href} target="_blank" rel="noreferrer">
-              see the full case study
-              <svg viewBox="0 0 34 16" className="mgn-ink" aria-hidden="true">
-                <path d="M2 9c8-3 18-3 29-1" />
-                <path d="M25 3l6 5-6 5" />
-              </svg>
-            </a>
-          )}
-        </div>
-        <div className="mgn-trio">
-          {trio.map((k, slot) => (
-            <TiltPhone key={slot} slot={slot} p={p} kind={k} />
-          ))}
-          {p.note && (
-            <div className="mgn-case-note mgn-hand" data-ink>
-              <svg viewBox="0 0 60 46" className="mgn-ink" aria-hidden="true" style={flip ? { marginLeft: "auto", transform: "scaleX(-1)" } : undefined}>
-                <Arrow a={[8, 44]} b={[46, 6]} bend={-0.3} head={8} />
-              </svg>
-              <span className="mgn-write">{p.note}</span>
+          {(p.href || p.code) && (
+            <div className="mgn-case-links">
+              {p.href && <Visit href={p.href} text="open the live site" />}
+              {p.code && <Visit href={p.code} text="see the code" />}
             </div>
           )}
         </div>
+        {p.steps ? (
+          <ol className="mgn-steps">
+            {p.steps.map((step, k) => (
+              <li className="mgn-hand" key={k} data-ink>
+                <span className="mgn-write">{step}</span>
+                {k < p.steps!.length - 1 && (
+                  <svg viewBox="0 0 24 44" className="mgn-ink" aria-hidden="true">
+                    <Arrow a={[12, 5]} b={[12, 38]} bend={k % 2 ? 0.2 : -0.2} head={7} />
+                  </svg>
+                )}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div className="mgn-trio">
+            {trio.map((k, slot) => (
+              <TiltPhone key={slot} slot={slot} p={p} kind={k} />
+            ))}
+            {p.note && (
+              <div className="mgn-case-note mgn-hand" data-ink>
+                <svg viewBox="0 0 60 46" className="mgn-ink" aria-hidden="true" style={flip ? { marginLeft: "auto", transform: "scaleX(-1)" } : undefined}>
+                  <Arrow a={[8, 44]} b={[46, 6]} bend={-0.3} head={8} />
+                </svg>
+                <span className="mgn-write">{p.note}</span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </Sheet>
+  )
+}
+
+function Group({ info, group, seed }: { info: SheetInfo; group: MgnGroup; seed: number }) {
+  return (
+    <Sheet info={info}>
+      <div className="mgn-group">
+        <Heading text={group.title} seed={seed} />
+        {group.meta && <div className="mgn-group-meta mgn-hand">{group.meta}</div>}
+        {group.intro && <p className="mgn-p mgn-group-intro">{group.intro}</p>}
+        <ul className="mgn-work-grid" data-pair={group.items.length === 2 ? "true" : undefined}>
+          {group.items.map((w) => {
+            const shot = w.image && <img src={w.image} alt={w.name + " screenshot"} loading="lazy" />
+            return (
+              <li className="mgn-work" key={w.name}>
+                {!shot ? (
+                  <div className="mgn-work-img mgn-work-blank mgn-hand" aria-hidden="true">{w.blank || w.name}</div>
+                ) : w.href ? (
+                  <a className="mgn-work-img" href={w.href} target="_blank" rel="noopener noreferrer" aria-label={"Open " + w.name}>{shot}</a>
+                ) : (
+                  <div className="mgn-work-img">{shot}</div>
+                )}
+                {w.kind && <div className="mgn-work-kind mgn-hand">{w.kind}</div>}
+                <h3 className="mgn-work-name">{w.name}</h3>
+                <p className="mgn-work-sum">{w.summary}</p>
+                {w.tools && <p className="mgn-work-tools">{w.tools}</p>}
+                {(w.href || w.code) && (
+                  <div className="mgn-work-links">
+                    {w.href && <a className="mgn-cert-link mgn-hand" href={w.href} target="_blank" rel="noopener noreferrer" aria-label={w.name + ", live site"}>live →</a>}
+                    {w.code && <a className="mgn-cert-link mgn-hand" href={w.code} target="_blank" rel="noopener noreferrer" aria-label={w.name + ", source code"}>code →</a>}
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </Sheet>
   )
@@ -2231,6 +2349,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
     booksNote = DEFAULTS.booksNote,
     projectsNote = DEFAULTS.projectsNote,
     projects = DEFAULT_PROJECTS,
+    groups = [] as MgnGroup[],
     facts = DEFAULTS.facts,
     certs = [] as MgnCert[],
     factsNote = DEFAULTS.factsNote,
@@ -2259,8 +2378,14 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
     prev = tone
   }
   for (const s of sections) {
-    if (s === "cases") projects.forEach((p, i) => push("cases", "case-" + i, p.name.toLowerCase(), p.tone || (i % 2 === 0 ? "night" : "paper"), i))
-    else if (s === "projects") {
+    if (s === "cases" || s.startsWith("cases:")) {
+      projects.forEach((p, i) => {
+        if (s === "cases" || p.group === s.slice(6)) push("cases", "case-" + i, p.name.toLowerCase(), p.tone || (prev === "night" ? "paper" : "night"), i)
+      })
+    } else if (s.startsWith("group:")) {
+      const i = groups.findIndex((g) => g.id === s.slice(6))
+      if (i >= 0) push("group:", "group-" + groups[i].id, groups[i].label || groups[i].title.toLowerCase(), groups[i].tone || "paper", i)
+    } else if (s === "projects") {
       if (projects.length) push(s, s, SECTION_LABEL[s], "night")
     } else if (s === "facts") {
       if (facts.length) push(s, s, SECTION_LABEL[s], "night")
@@ -2522,6 +2647,8 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
             return <Deal key={info.id} info={info} projects={projects} note={projectsNote} onOpen={(k) => jump("case-" + k)} />
           case "cases":
             return <Case key={info.id} info={info} p={projects[i]} i={i} flip={caseN++ % 2 === 1} />
+          case "group:":
+            return <Group key={info.id} info={info} group={groups[i]} seed={90 + i} />
           case "certs":
             return <Certs key={info.id} info={info} certs={certs} />
           case "facts":
