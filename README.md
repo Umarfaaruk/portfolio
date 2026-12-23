@@ -59,6 +59,7 @@ index.html                               # page shell and meta tags
 src/App.tsx                              # all content: projects, groups, certificates
 src/marginalia-portfolio-template.tsx    # layout, styles and animation
 public/assets/images/projects/           # phone screenshots
+public/assets/images/covers/             # drawn project covers
 public/assets/images/work/               # website screenshots
 public/assets/certs/                     # certificates
 ```

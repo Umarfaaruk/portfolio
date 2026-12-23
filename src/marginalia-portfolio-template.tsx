@@ -56,6 +56,8 @@ export type MgnProject = {
   stats?: { value: number; decimals?: number; suffix?: string; label: string }[]
   /** Photos used inside the phone screens, in order. */
   images: string[]
+  /** Picture for the phone on the Projects sheet; defaults to the first image. */
+  cover?: string
   /** Which mock screens the three phones show. */
   screens?: MgnScreen[]
   /** The app's own UI colour inside the screens. */
@@ -1927,7 +1929,7 @@ function Deal({ info, projects, note, onOpen }: { info: SheetInfo; projects: Mgn
                 </span>
               )}
               <button onClick={() => onOpen(i)} aria-label={"Open the " + p.name + " case study"}>
-                <Phone p={p} kind="cover" />
+                <Phone p={p.cover ? { ...p, images: [p.cover] } : p} kind="cover" />
               </button>
               <span className="mgn-card-label mgn-hand">
                 <span className="mgn-card-write">
@@ -2046,7 +2048,7 @@ function Group({ info, group, seed }: { info: SheetInfo; group: MgnGroup; seed: 
         {group.intro && <p className="mgn-p mgn-group-intro">{group.intro}</p>}
         <ul className="mgn-work-grid" data-pair={group.items.length === 2 ? "true" : undefined}>
           {group.items.map((w) => {
-            const shot = w.image && <img src={w.image} alt={w.name + " screenshot"} loading="lazy" />
+            const shot = w.image && <img src={w.image} alt={w.name + " preview"} loading="lazy" />
             return (
               <li className="mgn-work" key={w.name}>
                 {!shot ? (

@@ -3,6 +3,7 @@ import MarginaliaPortfolioTemplate from "./marginalia-portfolio-template"
 const SITE = "https://mahmmed-umar-faaruk.vercel.app"
 const P = "/assets/images/projects/"
 const W = "/assets/images/work/"
+const C = "/assets/images/covers/"
 const GH = "https://github.com/Umarfaaruk/"
 const shots = (k: string) => [P + k + "-1.jpg", P + k + "-2.jpg", P + k + "-3.jpg"]
 
@@ -62,6 +63,7 @@ export default function App() {
       projects={[
         {
           name: "StudyBudieai",
+          cover: C + "studybudieai.svg",
           group: "key",
           tagline: "Exam prep that finds your weak chapters.",
           kind: "Key project · AI exam prep",
@@ -80,6 +82,7 @@ export default function App() {
         },
         {
           name: "Shortliz",
+          cover: C + "shortliz.svg",
           group: "key",
           tagline: "Job applications, scored honestly.",
           kind: "Key project · AI job applications",
@@ -100,6 +103,7 @@ export default function App() {
         },
         {
           name: "Fire & Smoke",
+          cover: C + "fire-smoke.svg",
           group: "other",
           tagline: "Catch the flame before it spreads.",
           kind: "Published research · Computer vision",
@@ -121,6 +125,7 @@ export default function App() {
         },
         {
           name: "Jobly",
+          cover: C + "jobly.svg",
           group: "other",
           tagline: "Turn your resume into interview calls.",
           kind: "AI resume builder and job matcher",
@@ -137,6 +142,7 @@ export default function App() {
         },
         {
           name: "AI-SIEM",
+          cover: C + "ai-siem.svg",
           group: "other",
           tagline: "Reads the logs, flags the threat.",
           kind: "Cyber threat detection prototype",
@@ -153,6 +159,7 @@ export default function App() {
         },
         {
           name: "Café Spice",
+          cover: C + "cafe-spice.svg",
           group: "other",
           tagline: "Smart ordering, zero wait.",
           kind: "QR table ordering system",
@@ -169,6 +176,7 @@ export default function App() {
         },
         {
           name: "Storefront",
+          cover: C + "storefront.svg",
           group: "other",
           tagline: "Things worth keeping.",
           kind: "Full-stack e-commerce store",
@@ -192,16 +200,16 @@ export default function App() {
           meta: "Web Developer & AI Engineer, Jun 2026 to now",
           intro: "All my freelance work in one place: client sites, work in progress, and demo sites I designed for retail and service brands.",
           items: [
-            { name: "StrategicArc Consultants", kind: "client site", blank: "company site + analytics dashboard", summary: "Company website with a password-protected admin dashboard that reports page views, sessions and contact clicks from custom event tracking.", tools: "Next.js, TypeScript" },
+            { name: "StrategicArc Consultants", kind: "client site", image: C + "strategicarc.svg", summary: "Company website with a password-protected admin dashboard that reports page views, sessions and contact clicks from custom event tracking.", tools: "Next.js, TypeScript" },
             { name: "AeroWash", kind: "rebuild, demo", image: W + "aerowash.jpg", summary: "Car wash website rebuilt from a legacy WordPress export, with subscription plans, a checkout flow and a subscriber dashboard.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://aerowash-website-build.vercel.app" },
-            { name: "Second Home Car Wash", kind: "client site", blank: "multi-page site, still maintained", summary: "Multi-page website, maintained through client changes to branding, plan pricing, the enquiry form and mobile layouts." },
+            { name: "Second Home Car Wash", kind: "client site", image: C + "second-home.svg", summary: "Multi-page website, maintained through client changes to branding, plan pricing, the enquiry form and mobile layouts." },
             { name: "Founder & Growth", kind: "marketing site", image: W + "founder-growth.jpg", summary: "Site for a virtual assistant service, with service plans and an enquiry form that opens a ready-written email or WhatsApp message.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://founder-growth-website.vercel.app" },
-            { name: "AI virtual try-on", kind: "client project, in progress", blank: "person + garment = try-on photo", summary: "Self-hosted try-on service on serverless GPUs. One model reads the garment and the person, another generates the image, with no third-party AI API.", tools: "Python, RunPod, Qwen3-VL, FLUX.2" },
+            { name: "AI virtual try-on", kind: "client project, in progress", image: C + "ai-try-on.svg", summary: "Self-hosted try-on service on serverless GPUs. One model reads the garment and the person, another generates the image, with no third-party AI API.", tools: "Python, RunPod, Qwen3-VL, FLUX.2" },
             { name: "Raya", kind: "demo site", image: W + "raya.jpg", summary: "Brand site for hand-embroidered towels, with collections, sizes and a full order flow.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://raya-by-the-house-of-namya-demo.vercel.app" },
             { name: "Krishna House", kind: "demo site", image: W + "krishna.jpg", summary: "Jewellery and silver catalogue where visitors save pieces to an enquiry list. Products and prices are samples.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://krishna-house-of-fine-jewellery.vercel.app" },
             { name: "Salt & Pepper Fusion", kind: "demo site", image: W + "salt-pepper.jpg", summary: "Catering website for weddings, corporate events and private celebrations.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://salt-pepper-fusion.vercel.app" },
             { name: "Bazaar Premier", kind: "demo site", image: W + "bazaar-premier.jpg", summary: "UAE classifieds marketplace with search, filters, saved ads and ad posting.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://bazaar-premier.vercel.app" },
-            { name: "Yoga studio", kind: "client site, in progress", blank: "scroll animation, coming soon", summary: "Scroll-animated, mobile-first website with custom motion design for a yoga studio client." },
+            { name: "Yoga studio", kind: "client site, in progress", image: C + "yoga.svg", summary: "Scroll-animated, mobile-first website with custom motion design for a yoga studio client." },
           ],
         },
         {
