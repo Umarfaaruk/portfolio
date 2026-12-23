@@ -2,6 +2,8 @@ import MarginaliaPortfolioTemplate from "./marginalia-portfolio-template"
 
 const SITE = "https://mahmmed-umar-faaruk.vercel.app"
 const P = "/assets/images/projects/"
+const W = "/assets/images/work/"
+const GH = "https://github.com/Umarfaaruk/"
 const shots = (k: string) => [P + k + "-1.jpg", P + k + "-2.jpg", P + k + "-3.jpg"]
 
 export default function App() {
@@ -16,7 +18,7 @@ export default function App() {
       portrait="/assets/images/passphoto.jpg"
       traits={["AI / ML", "full-stack", "researcher", "ships solo", "Telugu LLM", "open to work"]}
       greeting="Hello."
-      bio="I'm an AI/ML engineer and web developer in Hyderabad. I like working at both ends of a product: *models on the back, clean interfaces on the front*. I have shipped 11 builds, from my own study platform StudyBuddy AI to client sites, and my deep-learning work on fire and smoke detection is [accepted for publication]. I'm taking on paid web and AI work, and I'm open to AI/ML engineering roles."
+      bio="I'm an AI/ML engineer and web developer in Hyderabad. I like working at both ends of a product: *models on the back, clean interfaces on the front*. My work runs from StudyBudieai, my own exam-prep platform, to freelance client sites, and my deep-learning work on fire and smoke detection is [accepted for publication]. I'm taking on paid web and AI work, and I'm open to AI/ML engineering roles."
       educationIntro="B.Tech in CSE (AI & ML), after a diploma in civil engineering. Alongside it I interned as an AI Developer at Viswam AI (May to Jul 2025) and a Web Development Intern at Intrainz (Oct to Dec 2024)."
       education={[
         { title: "B.Tech, CSE (AI & ML)", place: "Sreyas Institute of Engineering and Technology, Hyderabad", period: "2022 to 2025", circled: true },
@@ -33,12 +35,12 @@ export default function App() {
       tools={[
         { name: "Python", mark: "Py", bg: "#306998", fg: "#ffd43b", note: "NumPy, Pandas, scikit-learn and every model I train" },
         { name: "PyTorch", mark: "Pt", bg: "#ee4c2c", fg: "#ffffff", note: "YOLOv11, CNN and LSTM work" },
-        { name: "React", mark: "Re", bg: "#20232a", fg: "#61dafb", note: "StudyBuddy AI, start to finish" },
+        { name: "React", mark: "Re", bg: "#20232a", fg: "#61dafb", note: "StudyBudieai, start to finish" },
         { name: "Next.js", mark: "Nx", bg: "#000000", fg: "#ffffff", note: "most of my client sites" },
         { name: "TypeScript", mark: "TS", bg: "#3178c6", fg: "#ffffff", note: "the Strategic Arc dashboard" },
         { name: "FastAPI", mark: "Fa", bg: "#059669", fg: "#ffffff", note: "the gateway behind Craft Connect" },
-        { name: "Supabase", mark: "Sb", bg: "#1c1c1c", fg: "#3ecf8e", note: "Postgres with offline sync" },
-        { name: "AWS", mark: "aws", bg: "#232f3e", fg: "#ff9900", note: "deployed in ap-south-1" },
+        { name: "Supabase", mark: "Sb", bg: "#1c1c1c", fg: "#3ecf8e", note: "Postgres behind StudyBudieai, Jobly and Storefront" },
+        { name: "AWS", mark: "aws", bg: "#232f3e", fg: "#ff9900", note: "solutions architecture basics" },
       ]}
       toolNote="hover a tool"
       skillsIntro="Models, data pipelines and the product around them: I take an idea from notebook to something people can click."
@@ -55,81 +57,174 @@ export default function App() {
         { title: "YOLOv11", color: "#f2efe8" },
       ]}
       booksNote="my stack, stacked up"
-      projectsNote="Hard skills? You'll find them all in here"
+      projectsNote="my own products first, freelance work right after"
+      sections={["cover", "hello", "education", "skills", "projects", "cases:key", "group:freelance", "group:internships", "cases:other", "group:more", "certs", "facts", "thanks"]}
       projects={[
         {
-          name: "StudyBuddy AI",
-          tagline: "Study material, on demand.",
-          kind: "AI product · EdTech",
+          name: "StudyBudieai",
+          group: "key",
+          tagline: "Exam prep that finds your weak chapters.",
+          kind: "Key project · AI exam prep",
+          year: "Apr 2026 to now",
           summary:
-            "A self-directed learning platform I built and launched solo with React, TypeScript, Vite and Supabase. Groq-powered AI generates *study material on demand*, and the launch earned [15,000+ LinkedIn impressions] with engagement from professionals at Oracle and Morgan Stanley.",
-          challenge: "Turn any topic into something a student can actually study from.",
-          note: "shipped through GitHub Actions CI/CD",
+            "An AI study platform for JEE, NEET and GATE students, built from database design to launch. A 20-question diagnostic *finds the weakest chapters*, then builds a study plan paced to the exam date, with mock tests, spaced revision, an AI tutor and an image-based doubt solver. The launch post drew [15,000+ LinkedIn impressions].",
+          challenge: "Keep API keys out of the browser and every student's data private.",
+          note: "React, TypeScript, Supabase, Groq",
           stats: [{ value: 15000, suffix: "+", label: "LinkedIn impressions at launch" }],
           images: shots("studybuddy"),
           screens: ["shot", "shot", "shot"],
           accent: "#f44a22",
-          tag: "my own product",
-          href: "https://study-buddy-ai-nu-seven.vercel.app",
+          tag: "key project",
+          href: "https://studybudieai.com",
+          code: GH + "StudyBuddy-AI",
         },
         {
-          name: "Jobly",
-          tagline: "Turn your resume into interview calls.",
-          kind: "AI product · Careers",
+          name: "Shortliz",
+          group: "key",
+          tagline: "Job applications, scored honestly.",
+          kind: "Key project · AI job applications",
           summary:
-            "An *AI-perfected ATS resume* builder with [live job matching], skill-gap suggestions and an application tracker, so the whole job hunt lives in one place.",
-          challenge: "Make a job hunt feel like one workflow instead of twelve tabs.",
-          images: shots("jobly"),
-          screens: ["shot", "shot", "shot"],
-          accent: "#f59e0b",
-          tag: "ai product",
-          href: "https://jobly-pearl.vercel.app",
-        },
-        {
-          name: "Café Spice",
-          tagline: "Smart ordering, zero wait.",
-          kind: "Restaurant tech · QR ordering",
-          summary:
-            "A live demo of a QR table-ordering product, built from the ground up: *database schema, backend and the customer ordering flow*. Guests [scan the table code], browse the menu and order from their phone, with no extra hardware for the restaurant.",
-          challenge: "Let a restaurant take orders without buying any new equipment.",
-          note: "schema, backend and UI, all mine",
-          images: shots("cafespice"),
-          screens: ["shot", "shot", "shot"],
-          accent: "#f2a900",
-          tag: "full-stack",
-          href: "https://qr-table-ordering-system.vercel.app",
-        },
-        {
-          name: "Krishna House",
-          tagline: "Fine jewellery, heritage intact.",
-          kind: "Client site · Luxury retail",
-          summary:
-            "A site for a heritage jewellery house with [43+ years of legacy]: *bespoke 92.5 silver artifacts*, bridal collections and rare gems, with WhatsApp ordering built in.",
-          challenge: "Give an old family brand a luxury feel and a one-tap way to order.",
-          stats: [{ value: 43, suffix: "+", label: "years of the house's legacy" }],
-          images: shots("krishna"),
-          screens: ["shot", "shot", "shot"],
-          accent: "#b8913a",
-          tag: "client work",
-          href: "https://krishna-house-of-fine-jewellery.vercel.app",
+            "An app for students and freshers, in progress. It collects jobs from sources such as Greenhouse, Lever, Ashby, Workday and Adzuna, and *scores each one against real experience*. The scoring is explainable and gives the [same result every time], without LLM calls. Built with Next.js, TypeScript, Supabase, Groq and Playwright.",
+          challenge: "Tailor a resume with AI without letting it invent a skill.",
+          steps: [
+            "1. collect jobs from many boards",
+            "2. score them: must-have vs nice-to-have",
+            "3. tailor the resume, reject invented skills",
+            "4. fill the form, wait for you if an answer is missing",
+          ],
+          images: [],
+          accent: "#5b63d6",
+          tag: "key project",
+          href: "https://shortlist-snowy.vercel.app",
+          code: "https://github.com/umarfaaruk7675/shortlist",
         },
         {
           name: "Fire & Smoke",
+          group: "other",
           tagline: "Catch the flame before it spreads.",
-          kind: "Computer vision · YOLOv11",
+          kind: "Published research · Computer vision",
           year: "2025",
           summary:
-            "A real-time detection pipeline built end to end: ingestion, preprocessing, augmentation, labelling and evaluation, benchmarked on mAP, F1, precision and recall, with *automated Twilio SMS alerts*. [Accepted for publication] in an AI Health Care book (2025, in press).",
+            "A real-time YOLOv11 detection system built end to end: ingestion, preprocessing, augmentation, labelling and evaluation, benchmarked on mAP, F1, precision and recall, with *SMS alerts through Twilio*. The research is [accepted for publication] in an AI Health Care book (2025, in press). The live demo runs an open-source model.",
           challenge: "Spot fire and smoke on live video fast enough to matter.",
-          note: "research, accepted for publication",
+          note: "PyTorch, YOLOv11, OpenCV, Twilio",
           stats: [
-            { value: 93.5, decimals: 1, suffix: "%", label: "mAP on the detection benchmark" },
+            { value: 93.5, decimals: 1, suffix: "%", label: "mAP, my research model" },
             { value: 60, label: "frames per second, real time" },
           ],
           images: shots("fire"),
           screens: ["shot", "shot", "shot"],
           accent: "#ff6a2a",
-          tag: "published research",
+          tag: "research",
+          href: "https://fire-smoke-detection-umar.vercel.app",
+          code: GH + "Fire-and-Smoke-detection",
+        },
+        {
+          name: "Jobly",
+          group: "other",
+          tagline: "Turn your resume into interview calls.",
+          kind: "AI resume builder and job matcher",
+          summary:
+            "Reads a PDF or DOCX resume, *rewrites it in an ATS-safe format* and scores it from 0 to 100. It ranks live listings from four job feeds on skills, role and experience level with a [rule-based scorer] that needs no AI calls. The live demo uses sample data and needs no login.",
+          challenge: "Make a job hunt feel like one workflow instead of twelve tabs.",
+          note: "Next.js, TypeScript, Supabase, Groq",
+          images: shots("jobly"),
+          screens: ["shot", "shot", "shot"],
+          accent: "#f59e0b",
+          tag: "ai product",
+          href: "https://jobly-pearl.vercel.app/demo",
+          code: GH + "ResuMatch",
+        },
+        {
+          name: "AI-SIEM",
+          group: "other",
+          tagline: "Reads the logs, flags the threat.",
+          kind: "Cyber threat detection prototype",
+          summary:
+            "A CNN and LSTM model that marks each security log as *benign, anomaly or attack*, served through a Django app with a live monitor and a token-protected API. It also simulates [federated learning] across three clients, so models are combined without sharing raw logs.",
+          challenge: "Learn from several networks without any of them sharing raw logs.",
+          note: "TensorFlow, TF-IDF, Django",
+          images: shots("siem"),
+          screens: ["shot", "shot", "shot"],
+          accent: "#2fb8d8",
+          tag: "ml + security",
+          href: "https://adaptive-ai-siem.onrender.com",
+          code: GH + "Adaptive-AI-SIEM-for-Cyber-Threats",
+        },
+        {
+          name: "Café Spice",
+          group: "other",
+          tagline: "Smart ordering, zero wait.",
+          kind: "QR table ordering system",
+          summary:
+            "A restaurant ordering product: diners [scan a table code] and order from their phone. Orders reach a *real-time kitchen screen*, and an admin panel handles menus, QR codes and order history.",
+          challenge: "Let a restaurant take orders without buying any new equipment.",
+          note: "React, TypeScript, Firebase",
+          images: shots("cafespice"),
+          screens: ["shot", "shot", "shot"],
+          accent: "#f2a900",
+          tag: "full-stack",
+          href: "https://qr-table-ordering-system.vercel.app",
+          code: GH + "-QR-Table-Ordering-System",
+        },
+        {
+          name: "Storefront",
+          group: "other",
+          tagline: "Things worth keeping.",
+          kind: "Full-stack e-commerce store",
+          summary:
+            "An online store with a cart, order history and an admin dashboard. Razorpay payments are *verified on the server*, and prices are [always read from the database]. The live demo uses sample products and a simulated checkout.",
+          challenge: "Never trust a price or a payment that comes from the browser.",
+          note: "Next.js, Supabase, Razorpay",
+          images: shots("storefront"),
+          screens: ["shot", "shot", "shot"],
+          accent: "#3c4a3a",
+          tag: "e-commerce",
+          href: "https://storefront-alpha-seven.vercel.app",
+          code: GH + "Storefront",
+        },
+      ]}
+      groups={[
+        {
+          id: "freelance",
+          title: "Freelance work",
+          label: "freelance",
+          meta: "Web Developer & AI Engineer, Jun 2026 to now",
+          intro: "All my freelance work in one place: client sites, work in progress, and demo sites I designed for retail and service brands.",
+          items: [
+            { name: "StrategicArc Consultants", kind: "client site", blank: "company site + analytics dashboard", summary: "Company website with a password-protected admin dashboard that reports page views, sessions and contact clicks from custom event tracking.", tools: "Next.js, TypeScript" },
+            { name: "AeroWash", kind: "rebuild, demo", image: W + "aerowash.jpg", summary: "Car wash website rebuilt from a legacy WordPress export, with subscription plans, a checkout flow and a subscriber dashboard.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://aerowash-website-build.vercel.app" },
+            { name: "Second Home Car Wash", kind: "client site", blank: "multi-page site, still maintained", summary: "Multi-page website, maintained through client changes to branding, plan pricing, the enquiry form and mobile layouts." },
+            { name: "Founder & Growth", kind: "marketing site", image: W + "founder-growth.jpg", summary: "Site for a virtual assistant service, with service plans and an enquiry form that opens a ready-written email or WhatsApp message.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://founder-growth-website.vercel.app" },
+            { name: "AI virtual try-on", kind: "client project, in progress", blank: "person + garment = try-on photo", summary: "Self-hosted try-on service on serverless GPUs. One model reads the garment and the person, another generates the image, with no third-party AI API.", tools: "Python, RunPod, Qwen3-VL, FLUX.2" },
+            { name: "Raya", kind: "demo site", image: W + "raya.jpg", summary: "Brand site for hand-embroidered towels, with collections, sizes and a full order flow.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://raya-by-the-house-of-namya-demo.vercel.app" },
+            { name: "Krishna House", kind: "demo site", image: W + "krishna.jpg", summary: "Jewellery and silver catalogue where visitors save pieces to an enquiry list. Products and prices are samples.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://krishna-house-of-fine-jewellery.vercel.app" },
+            { name: "Salt & Pepper Fusion", kind: "demo site", image: W + "salt-pepper.jpg", summary: "Catering website for weddings, corporate events and private celebrations.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://salt-pepper-fusion.vercel.app" },
+            { name: "Bazaar Premier", kind: "demo site", image: W + "bazaar-premier.jpg", summary: "UAE classifieds marketplace with search, filters, saved ads and ad posting.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://bazaar-premier.vercel.app" },
+            { name: "Yoga studio", kind: "client site, in progress", blank: "scroll animation, coming soon", summary: "Scroll-animated, mobile-first website with custom motion design for a yoga studio client." },
+          ],
+        },
+        {
+          id: "internships",
+          title: "Internship work",
+          label: "internships",
+          meta: "AI Developer Intern, Viswam AI, May to Jul 2025",
+          intro: "I contributed to India's first open-source Telugu LLM at Viswam AI (Swecha, IIIT Hyderabad and Meta), and built these two apps there.",
+          items: [
+            { name: "Tune Buddy", kind: "Telugu song chatbot", image: W + "tune-buddy.jpg", summary: "Recommends Telugu songs by mood. It connects a Dify.ai LLM API to a Streamlit front end.", tools: "Python, Dify.ai, Streamlit", href: "https://tune-buddy.streamlit.app", code: GH + "Tune-Buddy-app" },
+            { name: "Craft Connect", kind: "traditional crafts archive", image: W + "craft-connect.jpg", summary: "Documents traditional crafts. A gateway keeps the Swecha Corpus API behind the server and uploads photos and videos in small parts.", tools: "FastAPI, HTTPX, Streamlit", href: "https://craft-connect.streamlit.app", code: GH + "craft-connect" },
+          ],
+        },
+        {
+          id: "more",
+          title: "More builds",
+          label: "more builds",
+          intro: "Concepts and side projects.",
+          items: [
+            { name: "Aura Villa", kind: "concept site", image: W + "aura-villa.jpg", summary: "Luxury villa rental concept with search, filters, a map and a booking flow.", tools: "Next.js, TypeScript, Tailwind CSS", href: "https://villa-demo-lemon.vercel.app", code: GH + "villa-project" },
+            { name: "Chess Buddy", kind: "game", image: W + "chess-buddy.jpg", summary: "Chess against Stockfish at four difficulty levels, with undo and PGN download.", tools: "Python, Streamlit, Stockfish", href: "https://chess-buddy.streamlit.app", code: GH + "chess-buddy" },
+            { name: "LUMEN.cut", kind: "concept site", image: W + "lumen-cut.jpg", summary: "3D site and client portal for a video editing studio, with simulated booking, chat and payments.", tools: "React, three.js, Tailwind CSS" },
+          ],
         },
       ]}
       certs={[
@@ -150,7 +245,7 @@ export default function App() {
         { doodle: "book", text: "I finished a 60-day agentic AI roadmap" },
         { doodle: "pencil", text: "I write technical articles on NumPy and Python" },
         { doodle: "heart", text: "I helped build India's first Telugu LLM data pipelines" },
-        { doodle: "mountain", text: "11 builds shipped, nine of them live to click" },
+        { doodle: "mountain", text: "most of my projects are live, so go ahead and click" },
       ]}
       factsNote="the things that never fit on a CV"
       thanks="Thank you"
@@ -161,7 +256,7 @@ export default function App() {
         { label: "Resume", href: "/assets/Umar-Faaruk-Resume.pdf" },
       ]}
       letter={
-        "I build at both ends of a product: models on the back, interfaces on the front.\n\nI have shipped 11 builds, nine of them live, and my fire and smoke detection research is accepted for publication.\n\nI'm taking on paid web and AI work, and I'm open to AI/ML engineering roles. Tell me what you're building. I usually reply within a day."
+        "I build at both ends of a product: models on the back, interfaces on the front.\n\nI launched StudyBudieai, I build sites for freelance clients, and my fire and smoke detection research is accepted for publication.\n\nI'm taking on paid web and AI work, and I'm open to AI/ML engineering roles. Tell me what you're building. I usually reply within a day."
       }
       signature="Umar"
     />

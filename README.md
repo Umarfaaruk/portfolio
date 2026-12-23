@@ -1,60 +1,66 @@
 # Umar Faaruk: AI/ML Engineer Portfolio
 
-Futuristic, 3D-animated personal portfolio of **Mahmmed Umar Faaruk**, AI/ML engineer and web developer from Hyderabad, India. 11 builds, plus deep-learning research accepted for publication.
+Personal portfolio of **Mahmmed Umar Faaruk**, AI/ML engineer and web developer from Hyderabad, India.
 
 **Live site:** https://mahmmed-umar-faaruk.vercel.app/
 
 ## Highlights
 
-- 🎨 Dark **editorial** design: condensed **Oswald** display type on **Inter** body copy, generous whitespace, paid-work-first layout
-- 🌌 Three.js **r160 (ES modules + import maps)** background: particle field that morphs into 7 formations as you scroll (sphere → galaxy → DNA helix → grid → torus knot → cube lattice → vortex), with neural synapse lines and cursor-repulsion physics
-- 🧩 Services section with a scroll-driven progress line + 11 numbered client-work case-study rows
-- ⌨️ Interactive terminal playground (17 commands, incl. a Telugu Matrix rain Easter egg)
-- 🖼️ Custom HUD-style SVG project covers, no stock imagery
-- ⚡ Boot preloader, kinetic split-character titles, magnetic buttons, custom cursor ring
-- 🆕 Latest CSS: scroll-driven animations (`animation-timeline: view()`), `@property` animated conic borders
-- 📊 JSON-LD structured data; custom 404
-- 📱 Fully responsive and accessible (focus states, reduced-motion and no-WebGL fallbacks)
-- 🚀 Zero build step, deploys as static files on Vercel
+- Paper-and-ink design with handwritten notes, pen marks that draw themselves, and alternating light and dark sheets
+- Projects grouped the way the resume groups them: key projects, freelance work, internship work, other projects
+- Phone mockups with real screenshots, plus certificates that open full size
+- Responsive, with a reduced-motion version
 
-## Featured work
+Built with React, TypeScript, Vite and GSAP, deployed on Vercel.
 
-| Project | Domain | Result |
-|---|---|---|
-| [StudyBuddy AI](https://study-buddy-ai-nu-seven.vercel.app): study platform | AI product | Launched: **15,000+ LinkedIn impressions**, engagement from Oracle & Morgan Stanley professionals |
-| Strategic Arc Consultants: analytics dashboard | Consulting | Delivered: replaced manual reporting with a live Next.js + TypeScript interface |
-| [Krishna House of Fine Jewellery](https://krishna-house-of-fine-jewellery.vercel.app) | Luxury retail | Live client site |
-| [Jobly](https://jobly-pearl.vercel.app): ATS resumes & job matching | AI product | Live |
-| [Raya](https://raya-by-the-house-of-namya-demo.vercel.app), Salt & Pepper Fusion | D2C & hospitality | Live |
-| [Café Spice](https://qr-table-ordering-system.vercel.app): QR table ordering demo | Restaurant tech | Live: schema, backend and ordering flow built from scratch |
-| [Bazaar Premier](https://bazaar-premier.vercel.app), [Founder & Growth](https://founder-growth-website.vercel.app), [Aerowash](https://aerowash-lac.vercel.app), [Aura Villa](https://villa-demo-lemon.vercel.app) | Web | Live client & concept sites (Aerowash migrated off legacy WordPress) |
-| Fire & Smoke Detection (YOLOv11) | Computer Vision | 93.5% mAP @ 60 FPS, **accepted for publication** (AI Health Care book, in press) |
-| Adaptive AI-SIEM (federated learning + blockchain) | Cybersecurity | 99% accuracy, 0.01 FPR |
-| Craft Connect (AWS + Supabase, offline-sync) | Cloud / Full-stack | Live on AWS ap-south-1 |
-| Tune Buddy AI Chatbot | GenAI / LLM | Live deployment (Viswam AI) |
-| Chess Buddy (Stockfish engine) | AI / Games | Live on Streamlit Cloud |
+## Projects
 
-## Run locally
+### Key projects
 
-No build needed, serve the folder with any static server:
+| Project | What it is |
+|---|---|
+| [StudyBudieai](https://studybudieai.com) | AI exam-prep platform for JEE, NEET and GATE students. Launch post drew 15,000+ LinkedIn impressions |
+| [Shortliz](https://shortlist-snowy.vercel.app) | AI job application automation with explainable job scoring (in progress) |
 
-```bash
-npx serve .
-# or
-python -m http.server 8000
-```
+### Freelance work
 
-Then open http://localhost:8000.
+| Project | What it is |
+|---|---|
+| StrategicArc Consultants | Client site with a password-protected analytics dashboard |
+| [AeroWash](https://aerowash-website-build.vercel.app) | Car wash site rebuilt from a WordPress export (demo) |
+| Second Home Car Wash | Multi-page client site, still maintained |
+| [Founder & Growth](https://founder-growth-website.vercel.app) | Marketing site for a virtual assistant service |
+| AI virtual try-on | Self-hosted try-on service on serverless GPUs, for a client (in progress) |
+| [Raya](https://raya-by-the-house-of-namya-demo.vercel.app), [Krishna House](https://krishna-house-of-fine-jewellery.vercel.app), [Salt & Pepper Fusion](https://salt-pepper-fusion.vercel.app), [Bazaar Premier](https://bazaar-premier.vercel.app) | Demo sites for retail and service brands |
+| Yoga studio | Scroll-animated client site (in progress) |
+
+### Internship work (Viswam AI)
+
+| Project | What it is |
+|---|---|
+| [Tune Buddy](https://tune-buddy.streamlit.app) | Telugu song chatbot |
+| [Craft Connect](https://craft-connect.streamlit.app) | Platform for documenting traditional crafts |
+
+### Other projects
+
+| Project | What it is |
+|---|---|
+| [Fire and Smoke Detection](https://fire-smoke-detection-umar.vercel.app) | YOLOv11 research, 93.5% mAP at 60 FPS, accepted for publication (AI Health Care book, in press) |
+| [Jobly](https://jobly-pearl.vercel.app/demo) | AI resume builder and job matcher |
+| [Adaptive AI-SIEM](https://adaptive-ai-siem.onrender.com) | Cyber threat detection prototype with simulated federated learning |
+| [Café Spice](https://qr-table-ordering-system.vercel.app) | QR table ordering system |
+| [Storefront](https://storefront-alpha-seven.vercel.app) | Full-stack e-commerce store |
+| [Aura Villa](https://villa-demo-lemon.vercel.app), [Chess Buddy](https://chess-buddy.streamlit.app), LUMEN.cut | Concepts and side projects |
 
 ## Structure
 
 ```
-index.html            # single-page site
-assets/css/style.css  # design system + layout
-assets/js/three-bg.js # 3D particle background (Three.js)
-assets/js/main.js     # nav, typing, filters, tilt, contact form
-assets/images/        # photos & project covers
-assets/images/work/   # client-work screenshots & covers
+index.html                               # page shell and meta tags
+src/App.tsx                              # all content: projects, groups, certificates
+src/marginalia-portfolio-template.tsx    # layout, styles and animation
+public/assets/images/projects/           # phone screenshots
+public/assets/images/work/               # website screenshots
+public/assets/certs/                     # certificates
 ```
 
 ## Contact
